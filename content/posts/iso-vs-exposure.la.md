@@ -6,7 +6,7 @@ slug: iso-vs-exposure
 author:
   name: "Eleutherus Hēsychius Basiliī"
   link: "https://www.ehbasilii.com/"
-description: "\"ISO in ipsā camerā augēre melius quam in post-positione illustrāre\" vetus est aetātis, quae ante vīgintī annōs exstitit. ADC novī numerō suō pōsītī rationem eius totam mūtāvērunt: num adhūc valet?"
+description: "Quōmodo, eādem lūce eādemque apertūrā ac dūrātiōne, ex duābus imāginibus RAW ad ISO 800 et 6400 captīs strēpitum in umbrīs aestimēmus."
 keywords:
   - ISO
   - ratiō signī ad strēpitum
@@ -27,31 +27,41 @@ hiddenFromHomePage: false
 hiddenFromSearch: false
 hiddenFromRelated: false
 hiddenFromFeed: false
-summary: "Vix superest strēpitus posticus quem comprimere mereātur, ut ea optiō nōn indifferēns sit. Duō tantum limīnēs manent: lūx extrema parva, et regiōnēs expositiōnis nimiae."
+summary: "Sī tempus prōdūxero, imāgō praetereuntis turbābitur. Sīn numerum ISO ab 800 ad 6400 auxero, num vultum clārius vidēbō? Poterōne etiam tum litterās tabulae legere?"
 ---
 
-Quod adhūc sponte putāmus "ISO in ipsā camerā augēre semper melius esse quam in post-positione illustrāre", in eō positum est quod in mente adhūc seriem signōrum ante vīgintī annōs ēlabōrātam gerimus. Illīs temporibus sensor erat simplex array pīxellōrum passīvōrum: signum analogicum extrā sēnsōrem dūcendum erat, per vīās PCB centīmetrīs mēnsās, in PGA intra chip AFE sēparātum ingrediēns, tandemque ad ADC externum perveniēns. Viae longae, impedantia alta, perturbātiō multa — strēpitus tōtīus catēnae ad initium relātus ad complūrēs decadēs ēlectrōniōrum ascendēbat. Nisi signum prius in dominō analogicō sursum impellerētur, strēpitus quantizātiōnis ADC posticī et strēpitus fundī circuitūs microdynamica signōrum infirmōrum uerē consumeret; ruīna ratiōnis signī ad strēpitum oculīs vidēbātur. Sub hōc systēmate (imō et in aetāte pelliculae, cum arte coāctā et pretiōsā vellicātiōne et amplificātiōne subtīlī posticā) "amplificātiō analogica prius fidēlior est" vērō erat vērum.
+Nocte in viā photographor. Apertūra quam maxima est. Sī tempus prōdūxero, imāgō praetereuntis turbābitur. Litterae tabulae lūminōsae iam paene ēvānēscunt, vultus autem in umbrā latet. Utrum ISO 800 an 6400 ēligam?
 
-At sensōrēs hodiernī camerārum sine speculō iam nōn tālēs sunt. Omnēs sunt architectūrae ADC in sēnsōre positae, columnārum in parallelum; multī etiam ad ADC ūnius dēclīvis ad gradum pīxellī vel columnae dēscendunt. Hoc est: post fontem sēquācem pīxellī, signum per paucās mīcrōmetrōrum vīās metallicās statim in comparātōrem ingreditur — longitūdō physica tōtīus catēnae analogicae ad minimum est contracta, et māgnitūdō strēpitūs inductī nōn omnīnō eiusdem generis est. Bonī sensōrēs strēpitum legendī in singulīs ēlectrōniīs, immō sub ūnum ēlectrōnium efficiunt. In tālī fundō, sollicitārī quantum amplificātiō analogica strēpitum posticum premere possit, in rē ingeniāriā paene nihil valet — quia paene nūllus strēpitus posticus est quī premendus sit.
+Ōlim respondissem mē ISO 800 ēlēctūrum et imāginem posteā clāriōrem factūrum esse. Nunc quaerō quantum in hāc ipsā camerā minuātur strēpitus legendī, sī ab 800 ad 6400 trānseam.
 
-## ISO nātīvum multiplex nōn est amplificātiō
+## Quid cōnferāmus
 
-Hoc punctum quam cōncrētissimē dīcendum est: ISO nātīvum multiplex nōn est amplificātiō analogica quae continuē variārī possit, sed cōnversiō duplex (vel etiam multiplex). Condēnsātor nōdī diffūsiōnis natantis in pīxellō per claustrum inter duās altitūdinēs dēflectitur, coefficientem cōnversiōnis oneris in voltātiōnem directē mūtāns. Postquam dēflectitur, strēpitus legendī in praeceps cadit, simulque capacitas puteī minuitur — haec ūna causa est cūr curva ratiōnis signī ad strēpitum in mēnsūrīs gradum ostendat. Praeter hoc punctum dēflectiōnis, fundus strēpitūs legendī sensōris fixus est; omnis assignātiō ISO intermedia est multiplicātiō nūmerica pūra in hōc fundō fixō facta. In mēnsūrīs vidērī potest, in eādem sensibilitāte nātīvā, formam strēpitūs fascicōrum RAW paene omnīnō eandem esse — eō quod in catēnā signōrum nūlla amplificātiō analogica continuē agat.
+Eādem lūce, eādem apertūrā eōdemque tempore duās imāginēs RAW capiāmus, alteram ad ISO 800, alteram ad ISO 6400. Cum 6400 octiēs tantum sit quantum 800, priōris imāginis clāritātem tribus gradibus augeāmus. Eōdem prōgrammate ūtāmur et mediōs tonōs ad aequālitātem redigāmus.
 
-Intereā AFE hodiernum iam nōn est simplex circuitus amplificātiōnis līneāris: in modulum condicionandī signī et administrandī pēnsātiōnis ēvolūtum est. Quod praecipuē facit est CDS (sumptiō duplex correlāta) ad strēpitum repositīōnis tollendum, calibrātiō nigrī gradūs, immō aliqua figūrātiō strēpitūs nūmerica in dominō digitālī in sēnsōre facta. Sōlum quod nōn facit est amplificātiō continua voltātiōnis veteris scholae. Hunc modulum adhūc "faciēs antica analogica" appellāre magis est inertiae historicae — eius mūnus prīmum iam prīdem mūtātum est.
+Numerus mediocris phōtōnum quōs singula elementa excipiunt idem manet. Sīn tempus ab 1/1000 ad 1/125 secundī prōdūcimus, octuplum lūcis excipimus. Umbrae pūriōrēs esse possunt, sed imāgō hominis ambulantis minus distīncta erit.
 
-## ISP aquās magis turbat
+## Quid efficiat amplificātiō
 
-ISP (prōcessor signī imāginis) aquās magis turbat. ISP modernī in dominō RAW ad strēpitum signōrum infirmōrum dēminuendum et ad strēpitum figūrae cōnstantis compensandum maximē valent. Etiam sī paulum amplificātiōnis in colō analogicō omittitur et signum exitiō ADC tantum paucīs bitīs humilibus manet, dummodo sub līmine quantizātiōnis nōn dēcidās, modēlus strēpitūs ISP hanc differentiam plānē exaequāre potest. Quod tandem ut grānum vidēs paene pūrum est strēpitus iactūs phōtonum; umbra strēpitūs legendī in fundum pressa est.
+Amplificātor analogicus ūnā cum signō etiam strēpitum iam praesentem auget. Strēpitus quī posteā accēdit hāc amplificātiōne nōn augētur. Imāginibus ad eandem clāritātem redactīs, hic strēpitus minus valet ubi amplificātiō maior fuit.
 
-## Duo terminī adhūc stant
+Sī causae strēpitūs inter sē nōn pendent, omissīs cūrsū obscūrō, saturātiōne atque operātiōnibus nōn līneāribus, ratiō signī ad strēpitum ita ferē computātur:
 
-Sānē duo terminī clārī manent — exceptiōnēs sunt hae:
+`SNR ≈ N / √(N + r₁² + (r₂/G)²)`
 
-**Lūx extrema parva**: signum duōrum vel trium tantum ēlectrōniōrum. In illā fenestrā angustā ubi strēpitus legendī relative dominārī incipit, modus DCG amplificātiōnis altae adhūc commodum vīsibile praebet — sed tantum circā ūnum gradum; suprā eum omnia nūmerica sunt.
+N numerum medium ēlectrōnum lūce excitātōrum significat. Idem numerus in dēnōminātōre variātiōnem ex ipsā phōtōnum distribūtiōne ortam exprimit. r₁ et r₂ sunt valōrēs efficācēs strēpitūs ante et post amplificātōrem ortī, ad introitum relātī cum G = 1. G est factor amplificātiōnis analogicae. Ex numerō ISO octuplicātō nōn sequitur G quoque octuplicārī.
 
-**Regiōnēs expositiōnis nimiae**: haec est ratiō dē aptātiōne capacitātis puteī. Amplificātiō analogica humilis significat alta lūmina servārī; amplificātiō analogica alta significat ratiōnem signī ad strēpitum servārī sed capacitate puteī sacrificātā. In hōc cāsū ISO dēlēctus rēvērā est repositiō facultātis dīnamicae in gradū hardware — nihil ad "fidēlitātem" pertinēns.
+Exemplī causā, strēpitus legendī tōtus ad introitum relātus ā tribus ēlectrōnibus ad ūnum minuātur. Sī N = 4, ratiō ab 1.11 ad 1.79 ferē crēscit. Sī N = 400, ab 19.78 ad 19.98. Hōs numerōs exemplī causā posuī, neque eōs in hāc camerā mēnsus sum.
 
-## Conclūsiō
+## Quid ex curvā discāmus
 
-Depositīs hīs duōbus cāsibus speciālibus, in captū cotīdiānō, ISO dēlīberātē dēprimere ut subexpositiō fīat et alta lūmina serventur, tum in post-positione tribus quīnque gradibus illustrāre, ab eō differt quod in ipsā camerā altā sensibilitāte directē expōnitur tantum inter marginēs errōris ingeniāriī. "Amplificātiō analogica fidēlior est" iam nōn semper vērum est.
+Duplex cōnversiō (DCG) mūtat quantum discrīmen potentiālis ex singulīs ēlectrōnibus oriātur. Sequī potest amplificātiō analogica, tum post cōnversiōnem in numerōs multiplicātiō digitālis. [Documenta societātis Basler](https://docs.baslerweb.com/gain) ostendunt quam variē haec in camerīs fīant.
+
+In [tabulā Photons to Photos](https://www.photonstophotos.net/Charts/RN_e.htm) cameram tuam ēlige. Inspice puncta ad ISO 800 et 6400 et quae inter illa iacent. Nōtās multiplicātiōnis observa. Ubi curva subitō dēscendit, utramque partem experīre. Ubi paene plāna est, auctō numerō ISO strēpitus legendī parum minuitur. Inde nōn sequitur omnēs gradūs intermediōs sōlā multiplicātiōne digitālī effici. Dē hāc ferē cōnstantīā intra certōs fīnēs et in eōdem modō legendī iūdicandum est.
+
+## Ad tabulam redeāmus
+
+1. Rem immōtam ēlige in quā et litterae clārae et minūta in umbrīs discernantur. Fīge cameram. Eandem lūcem, apertūram, dūrātiōnem, focum, genus obtūrāculī numerumque bitōrum servā. Numerum ISO ipse ēlige. Singulīs gradibus plūrēs imāginēs cape. Lūmina micantia vītā.
+2. Eōdem prōgrammate, eādem temperātiōne colōrum eādemque curvā ūtere. Sī fierī potest, omitte mitigātiōnem strēpitūs, acuītiōnem et restitūtiōnem partium clārissimārum. Priōre imāgine tribus gradibus illustrātā mediōs tonōs exaequā. In umbrīs cōnfer minūta, maculās colōrum et striās.
+3. Singulōs colōrum canālēs in datīs RAW īnspice. Quod in parvā imāgine album vidētur, adhūc discrīmina servāre potest. Maiōre amplificātiōne circuitūs sequēntēs vel conversor ad fīnem citius pervenīre possunt. Sī autem ipsum elementum iam saturātum est, minor amplificātiō litterās nōn restituet.
+
+Sī ad ISO 6400 vultus pūrior est et litterae legī possunt, hunc numerum ēligō. Sī umbrae similēs sunt et ad ISO 800 tantum litterae manent, 800 retineō. Sī neutrum placet, prīmum gradum post subitum dēscēnsum curvae experiōr.

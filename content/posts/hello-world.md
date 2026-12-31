@@ -9,7 +9,7 @@ author:
   link:
   email:
   avatar:
-description:
+description: "Hello World 是本站的空白文章草稿，保留了 Hugo 文章模板的默认字段。"
 keywords:
 comment: false
 weight: 0
@@ -21,7 +21,7 @@ hiddenFromHomePage: false
 hiddenFromSearch: false
 hiddenFromRelated: false
 hiddenFromFeed: false
-summary:
+summary: "这篇草稿只保留了文章模板，正文尚未写入。"
 featuredImagePreview:
 featuredImage:
 password:

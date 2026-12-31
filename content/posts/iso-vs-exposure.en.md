@@ -6,7 +6,7 @@ slug: iso-vs-exposure
 author:
   name: "Eleutherus Hēsychius Basiliī"
   link: "https://www.ehbasilii.com/"
-description: "\"Boosting ISO beats brightening in post\" is twenty-year-old advice, left over from the off-chip AFE era. Column-parallel on-chip ADCs replaced the arithmetic underneath it. Does it still hold?"
+description: "Compare a three-stop RAW push at ISO 800 with a shot at ISO 6400. Read noise curves and RAW channel values show where shadows improve and highlights clip."
 keywords:
   - ISO
   - signal-to-noise ratio
@@ -27,31 +27,41 @@ hiddenFromHomePage: false
 hiddenFromSearch: false
 hiddenFromRelated: false
 hiddenFromFeed: false
-summary: "There is rarely enough downstream noise left to suppress for the choice to matter. Two exceptions survive: extreme low light, and blown highlights."
+summary: "The lens is wide open. A slower shutter would blur the pedestrian. Will ISO 6400 clean up the face in shadow without losing the lettering on the shop sign?"
 ---
 
-The reason we still instinctively assume that "pushing ISO in-camera is always better than brightening in post" is that, deep down, we're still running the signal chain from twenty years ago. Back then, the sensor was a purely passive pixel array: the analog signal had to be pulled off-chip, travel along PCB traces measured in centimeters, pass through the PGA inside a separate AFE chip, and finally reach an off-board ADC. Long traces, high impedance, plenty of interference — the whole chain's input-referred noise ran to dozens of electrons. If you didn't push the signal up in the analog domain first, the downstream ADC's quantization noise and the circuit's floor noise would genuinely eat the micro-dynamics of weak signals; the collapse in SNR was visible to the naked eye. Under that system (or indeed the film era's constrained, expensive practice of pushing film and its fine-grain late-stage gain), "analog gain up front is more faithful" was, in fact, true.
+The lens is wide open. Any slower and the person walking past the shop will blur. The sign is almost white and the face is in shadow. ISO 800 or 6400?
 
-But today's mainstream mirrorless sensors are no longer like that. They are all column-parallel on-chip ADC architectures, and many go straight to pixel-level or column-level single-slope ADCs. In other words, after the pixel source follower, the signal travels a few micrometers of metal trace straight into a comparator — the physical length of the entire analog chain has been compressed to the limit, and the magnitude of noise it introduces is simply not in the same league as before. Good sensors already achieve read noise in the single digits of electrons, even sub-electron levels. Against that backdrop, fretting over how much analog gain suppresses downstream noise is, practically speaking, rather pointless — because there is hardly any downstream noise left worth suppressing.
+I used to say, “Shoot at 800 and push three stops later.” Now I want to know how much read noise this particular camera sheds between those settings.
 
-## Multi-native ISO is not gain at all
+## Where the three stops come from
 
-This point needs to be made very concrete: multi-native ISO is not continuously variable analog gain; it is dual (or even multiple) conversion gain. A switch inside the pixel toggles the floating diffusion node capacitance between high and low, directly changing the charge-to-voltage conversion factor. When you flip it, read noise drops off a cliff while the well capacity shrinks — that alone is the reason the measured SNR curve shows a step. Outside that switch point, the sensor's read-noise floor is locked; every intermediate ISO stop is a purely digital multiplication done on that fixed floor. Measurements show that at the same native ISO, the noise character of RAW files is almost identical — precisely because no analog gain is continuously acting inside the signal chain.
+Keep the light, aperture and shutter speed fixed. Shoot RAW at 800 and 6400. Add three stops to the first file because 6400 divided by 800 is eight. Use the same converter settings and match the midtones.
 
-Meanwhile, today's AFE is no longer a simple linear amplifier: it has evolved into a signal-conditioning and bias-management module. What it chiefly does is CDS to cancel reset noise, black-level calibration, and even some on-chip digital-domain noise shaping. The one thing it no longer does is old-school continuous voltage amplification. Calling this module an "analog front end" is mostly historical inertia — its core function changed long ago.
+The expected photon count is the same. If I also slow the shutter from 1/1000 to 1/125 second, I collect eight times as much light. That can clean up the shadows and blur the pedestrian. It answers a different question.
 
-## The ISP muddies the waters further
+## What amplification buys
 
-The ISP muddies the waters further. Modern ISPs are extremely good at denoising weak signals and compensating fixed-pattern noise in the RAW domain. Even if a little gain is skipped in the analog domain and the ADC output occupies only a few low-order bits, as long as you don't fall below the quantization floor, the ISP's noise model can smooth over that difference entirely. What you finally see as grain is almost purely photon shot noise; the shadow of read noise has been pushed down into the background.
+An analog stage amplifies the signal and the noise already present. Noise introduced downstream misses that stage. Once I match brightness, downstream noise contributes less to the higher-gain image.
 
-## Two boundaries still stand
+For independent noise sources, ignoring dark current, clipping and nonlinear processing, a simple model in electrons gives
 
-Of course, two boundaries remain clear — the exceptions are these:
+`SNR ≈ N / √(N + r₁² + (r₂/G)²)`
 
-**Extreme low light**: signals of only two or three electrons. In that narrow window where read noise begins to dominate relatively, the high-gain DCG mode still offers a visible advantage — but only by about one stop; above that it's all digital.
+N is the mean photoelectron count and also the numerical shot-noise variance. The RMS terms r₁ and r₂ represent input-referred noise before the stage and downstream noise referred to the input at unity gain, respectively. G is linear analog gain. **An eightfold ISO change does not establish an eightfold change in G.**
 
-**Overexposed regions**: this is about well-capacity allocation strategy. Low analog gain means preserving highlights; high analog gain means preserving SNR at the cost of well capacity. In that situation the chosen ISO is really a hardware-level repositioning of dynamic range — it has nothing to do with "fidelity."
+Suppose total input-referred read noise drops from 3 electrons RMS to 1. At 4 photoelectrons the SNR rises from about 1.11 to 1.79. At 400 it goes from 19.78 to 19.98. These are illustrative numbers, independent of the two ISO settings above.
 
-## Conclusion
+## Reading the curve
 
-Setting those two special cases aside, in everyday shooting, deliberately dropping ISO to underexpose so as to protect highlights and then lifting it three to five stops in post yields a difference from shooting straight at high ISO in-camera that falls within engineering tolerances. "Analog gain is more faithful" is no longer always true.
+Dual conversion gain (DCG) changes the voltage per electron. Analog amplification can follow, with digital scaling after analog-to-digital conversion. [Basler’s gain documentation](https://docs.baslerweb.com/gain) shows how implementations vary across its cameras. For my own camera I need data for that model.
+
+On the [Photons to Photos input-referred read noise chart](https://www.photonstophotos.net/Charts/RN_e.htm), select the camera and compare 800, 6400 and the points between them. Check the symbols for scaling. Try both sides of any sharp drop. A flat section suggests little read-noise benefit from raising ISO there. It cannot establish that every intermediate step is digital. I treat approximate ISO invariance as a property of a range and a shooting mode.
+
+## Back to the sign
+
+1. Choose a static scene with bright lettering and shadow texture. Fix the camera, steady lighting, aperture, shutter speed, focus, shutter type and RAW bit depth. Disable auto ISO and take several frames per setting. Avoid flickering lights.
+2. Use the same converter, white balance and tone curve. Disable adjustable noise reduction, sharpening and highlight reconstruction. Push the ISO 800 file three stops and fine-tune the midtones to match. Compare texture, color noise and banding in the shadows.
+3. Inspect individual RAW channels for clipping. A white preview can be misleading. Higher gain can saturate downstream circuitry or the converter sooner. Once the pixel itself has saturated during charge collection, reducing downstream gain cannot recover the letters.
+
+If 6400 cleans up the face and keeps the lettering, I use it. If the shadows look alike and only 800 saves the sign, I stay at 800. If neither works well, I try the first setting just past a drop in the noise curve.
