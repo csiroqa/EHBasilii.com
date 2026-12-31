@@ -1,5 +1,8 @@
 // ==============================
 // 书香主题 — Custom Style
+@use "motion";
+@use "journal";
+@use "ornaments";
 // ==============================
 // 根植于印刷史与版面设计传统，不依附任何
 // 单一设计系统。
@@ -7,8 +10,7 @@
 // 明色：宣纸、松烟墨、花青靛蓝
 // 暗色：砚石、烛纸、泥金暖黄
 //
-// 通过 FixIt 主题 main.scss 中的 @use "custom"
-// 自动编译，无需额外配置。
+// FixIt 的 base/head/css.html 在页面样式之后加载本文件。
 // ==============================
 
 // ==========================================
@@ -19,7 +21,7 @@
 
 @font-face {
   font-family: "Gentium Book Plus";
-  src: url("/fonts/gentium-book-plus/GentiumBookPlus-Regular.woff2") format("woff2");
+  src: url("/fonts/gentium-book-plus/GentiumBookPlus-Regular.woff2?v=2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -27,7 +29,7 @@
 
 @font-face {
   font-family: "Gentium Book Plus";
-  src: url("/fonts/gentium-book-plus/GentiumBookPlus-Italic.woff2") format("woff2");
+  src: url("/fonts/gentium-book-plus/GentiumBookPlus-Italic.woff2?v=2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -35,7 +37,7 @@
 
 @font-face {
   font-family: "Gentium Book Plus";
-  src: url("/fonts/gentium-book-plus/GentiumBookPlus-Bold.woff2") format("woff2");
+  src: url("/fonts/gentium-book-plus/GentiumBookPlus-Bold.woff2?v=2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -43,7 +45,7 @@
 
 @font-face {
   font-family: "Gentium Book Plus";
-  src: url("/fonts/gentium-book-plus/GentiumBookPlus-BoldItalic.woff2") format("woff2");
+  src: url("/fonts/gentium-book-plus/GentiumBookPlus-BoldItalic.woff2?v=2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -148,6 +150,22 @@
 }
 
 @font-face {
+  font-family: "Source Han Serif JP";
+  src: url("/fonts/source-han-serif-jp/SourceHanSerifJP-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Han Serif JP";
+  src: url("/fonts/source-han-serif-jp/SourceHanSerifJP-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Source Han Sans SC";
   src: url("/fonts/source-han-sans-sc/SourceHanSansSC-Regular.woff2") format("woff2");
   font-weight: 400;
@@ -177,9 +195,9 @@
   --fi-danger: light-dark(#b55c54, #cc7a70); // 朱砂 cinnabar
 
   --fi-global-background-color:
-    light-dark(#faf7f0, #1e1d1a); // 宣纸 / 砚石
+    light-dark(#faf8f1, #1c1e1d); // 宣纸 / 砚石
   --fi-global-font-color:
-    light-dark(#2d2822, #e3ddd3); // 松烟墨 / 烛纸
+    light-dark(#292a26, #e6e1d5); // 松烟墨 / 烛纸
   --fi-global-font-secondary-color:
     light-dark(#6e6963, #9e9992); // 淡墨 / 灰绢
   --fi-global-font-tertiary-color:
@@ -222,7 +240,7 @@
   --fi-hr-active-color:
     light-dark(#b09248, #caae60);
   --fi-header-background-color:
-    light-dark(#f3efe6, #1a1917);
+    light-dark(#f6f3ea, #191b1a);
   --fi-menu-active-color:
     light-dark(#2d2822, #e3ddd3);
   --fi-menu-border-color:
@@ -242,7 +260,7 @@
   --fi-pagination-link-color:
     light-dark(#9a948c, #7a7570);
   --fi-pagination-link-hover-color:
-    light-dark(#2d2822, #e3ddd3);
+    light-dark(#292a26, #e6e1d5);
   --fi-single-link-color:
     light-dark(#4f6782, #c4ae80);
   --fi-single-link-hover-color:
@@ -301,19 +319,24 @@
 }
 
 // ── 移除语言子菜单滚动条 ──
-// 主题给 .sub-menu 设了 max-height: 60vh + overflow-y: auto，
-// 且 .menu-item 有 height: var(--fi-submenu-height) + overflow-x: hidden，
-// 换用不同字族后高度微变曾触发滚动条
-
-#header-desktop .header-wrapper .menu .menu-item.language-switch .sub-menu {
-  max-height: none;
-  overflow: visible;
-}
-
-#header-desktop .header-wrapper .menu .menu-item.language-switch .sub-menu .menu-item {
-  height: auto;
-  overflow: visible;
-  max-width: 16rem;
+// Keep FixIt's absolute dropdown anchored outside the scrollable nav.
+#header-desktop .header-wrapper .menu > .language-switch {
+  &:focus-within > .sub-menu {
+    display: block;
+    translate: calc(1.75rem - 100%) 0;
+  }
+  .sub-menu {
+    max-height: min(60vh, calc(100dvh - var(--fi-header-height, 56px) - 1rem));
+    .menu-item {
+      height: auto;
+      max-width: min(16rem, 85vw);
+      white-space: normal;
+      line-height: 1.5;
+      > :is(a, span) { display: block; padding: .45rem .55rem; }
+      a:is(:hover, :focus-visible) { background: var(--fi-selection-color); outline-offset: -2px; }
+      span { color: var(--book-seal); }
+    }
+  }
 }
 
 // ── 手机版 <select> ──
@@ -405,12 +428,6 @@ body {
   font-variant-numeric: oldstyle-nums;
   font-variant-ligatures: common-ligatures;
   font-kerning: normal;
-}
-
-// 首页文章卡片元数据统一 18.7px（比正文略小，格书）
-.home .single.summary .post-meta,
-.home .single.summary .post-footer {
-  font-size: 18.7px;
 }
 
 // 站底字号
@@ -970,4 +987,84 @@ blockquote {
   .node .label span {
     color: #e3ddd3 !important;
   }
+}
+
+// 书眉与正文使用同一套纸墨色。印章只在页眉着色，保留原图作回退。
+:root {
+  --book-seal: light-dark(#983f32, #dc997c);
+  --book-rule: light-dark(#d6cbbb, #50493f);
+}
+
+.header-title .header-title-link {
+  gap: .55rem;
+  min-width: 0;
+  font: 700 clamp(1.06rem, 2.1vw, 1.34rem)/1.25 "Gentium Book Plus", serif;
+  letter-spacing: .015em;
+  .header-title-text {
+    color: var(--fi-global-font-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@supports (mask-image: url("")) {
+  .header-title .header-title-link:has(> img.logo[src$="site-mark.svg"]) {
+    .logo { display: none; }
+    &::before {
+      content: "";
+      flex: none;
+      width: clamp(1.75rem, 3vw, 2.125rem);
+      aspect-ratio: 1;
+      background-color: var(--book-seal);
+      mask: url("/images/site-mark.svg") center / contain no-repeat;
+    }
+  }
+}
+
+article.page.single {
+  .single-title {
+    font-family: "Gentium Book Plus", "Source Han Serif SC", serif;
+    font-size: clamp(1.55rem, 1.1rem + 1.65vw, 2.35rem);
+    line-height: 1.38;
+    text-wrap: balance;
+    letter-spacing: .015em;
+    animation: none;
+    &:lang(ja) { font-family: "Gentium Book Plus", "Source Han Serif JP", serif; }
+  }
+
+  .content {
+    line-height: 1.85;
+    word-spacing: normal;
+    > p { margin-block: 1.05em; }
+    > :is(h2, h3, h4) {
+      line-height: 1.45;
+      text-wrap: balance;
+      scroll-margin-top: 5rem;
+      margin-block: 1.85em .65em;
+    }
+    > h2 {
+      padding-block-end: .32em;
+      border-bottom: 0;
+    }
+    :is(p, li) a:not(:has(img)) {
+      text-decoration: underline;
+      text-decoration-thickness: .055em;
+      text-underline-offset: .2em;
+      text-decoration-skip-ink: auto;
+    }
+    .table-wrapper { overflow-x: auto; }
+  }
+}
+
+:focus-visible { outline: 2px solid var(--fi-global-link-color); outline-offset: 3px; }
+@media (max-width: 600px) {
+  article.page.single .content {
+    font-size: 1.125rem;
+    &:lang(zh), &:lang(ja) { font-size: 1.0625rem; line-height: 1.8; }
+    .table-wrapper table td { padding: .45em .65em; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .animate__animated { animation: none !important; }
 }

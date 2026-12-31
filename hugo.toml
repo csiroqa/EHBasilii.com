@@ -59,8 +59,14 @@ tile_color = "#faf7f0"
 
 # Mobile address-bar colour: 宣纸 in the light scheme, 砚石 in the dark one.
 [params.app.theme_color]
-light = "#faf7f0"
-dark = "#1e1d1a"
+light = "#faf8f1"
+dark = "#1c1e1d"
+
+[params.mermaid]
+cdn = "https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs"
+look = "handDrawn"
+wrapper = true
+themes = ["default", "dark"]
 
 [params.share]
 enable = true

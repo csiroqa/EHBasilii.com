@@ -9,7 +9,7 @@
 | 站点引擎 | Hugo (Go templates, SCSS pipeline) |
 | 主题 | FixIt（深度定制） |
 | 字体 | 全栈自托管 WOFF2，含 Gentium Book Plus（正文）、Iosevka Fixed Slab（等宽）、Source Serif 4（CJK 降级）、Source Han Serif/Sans SC（CJK 正文与标题）|
-| 字型优化 | Python 字体子集工具（[subsets.py](scripts/subsets.py)）：逐页 CJK 字符提取 → MD5 哈希去重 → fontTools 子集化，每页仅加载页面独有的字形 |
+| 字型优化 | [subsets.py](scripts/subsets.py) 按简中和日文字形分别生成正文子集，以区域及字符集的 SHA-256 前缀去重，并检查字重和字符覆盖。 |
 | 站徽图标 | 几何印单一母版 → favicon.svg / .ico / PNG / Safari 剪影全套（[build_mark.py](scripts/mark/build_mark.py)）：按目标尺寸光学配重，16 px 降为「外圆＋九宫栏」简形 |
 | 样式 | SCSS 覆写主题默认变量，CSS `light-dark()` 实现双色板 |
 | 图表 | Mermaid (ESM, CDN 加载)，`look: handDrawn` 手绘风格，多层 SVG（亮色/暗色/中性）+ Panzoom 缩放平移 + 主题切换同步 |
@@ -20,14 +20,28 @@
 | 部署 | GitHub → Cloudflare Pages（Rocket Loader 注入，生产环境自动压缩）|
 | 构建 | `public/` 和 `resources/` 由 `.gitignore` 忽略，托管端构建 |
 
+## 本地构建
+
+本次验证使用 Hugo Extended 0.167.0、Dart Sass 1.102.0 和 Python 3.12。先初始化 FixIt 子模块，再安装字体工具。
+
+```sh
+git submodule update --init --recursive
+python -m pip install -r scripts/requirements-fonts.txt
+python scripts/build.py
+```
+
+构建前会校验已提交的字体，无需安装原始 TTC。更新文章后若提示子集过期，运行 `python scripts/subsets.py --fonts <字体目录>`，再重新构建。字体目录默认取 `SOURCE_HAN_DIR` 或 `C:/Windows/Fonts`，需提供 SourceHanSerif 与 SourceHanSans 的 Regular、Bold 四个 TTC。将 `data/fonts.json` 与生成的 WOFF2 一同提交。直接调用 Hugo 会跳过此检查。
+
+图表使用 FixIt 自带的 `js/lib/mermaid.ts`，版本及外观由 `hugo.toml` 和 `assets/scss/custom.scss` 控制。英、法、拉丁及古希腊文文章按语言检测浏览器断词能力，必要时加载本地 Hyphenopoly 字典。
+
 ## 设计理念：书香（Bookish）
 
 本站的视觉设计根植于**中国传统书卷美学**与**西方经典版面设计**，不依附主流设计系统（Material、Bootstrap 等），目标是模拟在纸上阅读的体验。
 
 ### 色彩 — 四时之色
 
-- **明色幅**：以宣纸（`#faf7f0`）为底、松烟墨（`#2d2822`）为字、花青靛蓝（`#4f6782`）为链接点缀。铜绿、竹青、霁蓝、藤黄、朱砂构成语义色板。
-- **暗色幅**：以砚石（`#1e1d1a`）为底、烛纸暖黄（`#e3ddd3`）为字、泥金（`#c4ae80`）为链接。整个色板在暗色下整体向暖色偏移，模仿烛光下阅读的质感。
+- **明色幅**以宣纸（`#faf8f1`）为底、松烟墨（`#292a26`）为字，页眉印章和章题菱形使用朱砂（`#983f32`）。
+- **暗色幅**以砚石（`#1c1e1d`）为底、烛纸（`#e6e1d5`）为字，印章改用暖陶色（`#dc997c`）。
 
 ### 字体系统
 

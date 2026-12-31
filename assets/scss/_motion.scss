@@ -1,0 +1,197 @@
+// Keep navigation native. The browser owns history, focus and scroll restoration.
+@keyframes folio-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes folio-out { to { opacity: 0; } }
+@keyframes summary-in {
+  from { opacity: .08; translate: 0 1.15rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes river-crossing { to { translate: -48px 0; } }
+@keyframes birds-in-flight { to { translate: 34px -9px; } }
+@keyframes rule-extend { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes ink-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes folio-focus {
+  from { background-color: var(--fi-selection-color); }
+  to { background-color: transparent; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  :root { --folio-ease: cubic-bezier(.22,.7,.22,1); }
+  #header-desktop { view-transition-name: folio-desktop; }
+  #header-mobile { view-transition-name: folio-mobile; }
+  ::view-transition-group(*) { animation-duration: 260ms; }
+  ::view-transition-old(root) { animation: folio-out 145ms ease-in both; }
+  ::view-transition-new(root) { animation: folio-in 285ms var(--folio-ease) both; }
+  ::view-transition-group(folio-title) {
+    animation-duration: 345ms;
+    animation-timing-function: var(--folio-ease);
+  }
+  ::view-transition-old(folio-title), ::view-transition-new(folio-title) {
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  // Keep FixIt's positioning and header hide/show transitions intact.
+  body, .header-title-text, .single .content, .single .post-meta {
+    transition: color 240ms ease, background-color 260ms ease;
+  }
+  .header-title .header-title-link::before {
+    transition: transform 380ms var(--folio-ease), background-color 260ms ease;
+  }
+  .header-title .header-title-link:focus-visible::before { transform: rotate(12deg); }
+  .header-title .header-title-link:active::before { transform: scale(.91); }
+  .journal-index a span::after, .page.home.posts .summary .post-footer > a::after,
+  .post-nav-item > i::after {
+    transition: transform 280ms var(--folio-ease);
+  }
+  .journal-index a:is(:hover, :focus-visible) span::after,
+  .post-nav-item:is(:hover, :focus-visible) > i::after,
+  .page.home.posts .summary:has(.single-title a:is(:hover, :focus-visible), .post-footer > a:is(:hover, :focus-visible)) .post-footer > a::after {
+    transform: translateX(14%);
+  }
+  .single.summary .single-title a {
+    background: linear-gradient(var(--book-seal), var(--book-seal)) left bottom / 0% 1px no-repeat;
+    transition: background-size 280ms var(--folio-ease), color 180ms ease;
+    &:focus-visible { background-size: 100% 1px; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .header-title .header-title-link:hover:not(:active)::before { transform: rotate(22.5deg); }
+    .single.summary .single-title a:hover { background-size: 100% 1px; }
+    .single .content :is(p, li) a {
+      transition: text-decoration-color 180ms ease, color 180ms ease;
+      &:hover { text-decoration-color: var(--book-seal); }
+    }
+  }
+
+  article.page.single .content > :is(h2,h3,h4):target {
+    animation: folio-focus 1.25s ease-out;
+  }
+
+  @supports (animation-timeline: scroll(root block)) {
+    @supports (animation-range: 0px 16rem) {
+      .journal-boat, .journal-birds {
+        animation: river-crossing auto linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 16rem;
+      }
+      .journal-birds {
+        animation-name: birds-in-flight;
+        animation-range-end: 10rem;
+      }
+    }
+    body:has(article.page.single):not(:has(.reading-progress-bar))::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 2000;
+      height: 2px;
+      background: linear-gradient(90deg, var(--book-seal), var(--fi-global-link-color));
+      pointer-events: none;
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: ink-line auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports (view-timeline-name: --chapter) and (animation-range: entry 0% cover 16%) {
+    article.page.single .content > h2.heading-element {
+      position: relative;
+      view-timeline-name: --chapter;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 1px;
+        pointer-events: none;
+        background: linear-gradient(90deg, var(--book-rule), transparent 90%);
+        transform-origin: left;
+        animation: ink-line auto linear both;
+        animation-timeline: --chapter;
+        animation-range: entry 0% cover 16%;
+      }
+    }
+    // One stationary timeline per entry. Keep hit targets and layout in place.
+    .page.home.posts .single.summary {
+      view-timeline-name: --entry;
+      &:not(:focus-within, :target) {
+        &::before, > .single-title, > .post-meta, > .content, .post-tags, .post-footer > a {
+          animation: summary-in auto cubic-bezier(.18,.56,.32,1) both;
+          animation-timeline: --entry;
+          animation-range: cover 0px cover 8rem;
+        }
+        &::before {
+          animation-name: rule-extend;
+          animation-range-end: cover 6rem;
+        }
+        > .content, .post-tags {
+          animation-range: cover 2.5rem cover 10rem;
+        }
+        .post-tags { animation-range-start: cover 4rem; }
+      }
+    }
+    .journal-index {
+      view-timeline-name: --index;
+      &::after {
+        animation: rule-extend auto ease-out both;
+        animation-timeline: --index;
+        animation-range: cover 0px cover 8rem;
+      }
+    }
+  }
+}
+
+// A theme change is a single snapshot pair, including both responsive headers.
+@keyframes ink-wash {
+  from { clip-path: circle(0 at var(--ink-origin)); }
+  to { clip-path: circle(var(--ink-radius) at var(--ink-origin)); }
+}
+@keyframes rule-open {
+  from { transform: scaleX(.12); opacity: .2; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes marker-enter {
+  from { transform: translateX(-.3em); opacity: .4; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root.ink-switch {
+    #header-desktop, #header-mobile { view-transition-name: none; }
+    body, .header-title-text, .single .content, .single .post-meta,
+    .header-title .header-title-link::before { transition: none; }
+    &::view-transition-old(root), &::view-transition-new(root) {
+      mix-blend-mode: normal;
+      animation: none;
+    }
+    &::view-transition-new(root) {
+      animation: ink-wash 490ms cubic-bezier(.35,0,.16,1) both;
+    }
+  }
+  article.page.single > .post-meta::after {
+    transform-origin: left;
+    animation: rule-open 620ms var(--folio-ease) 80ms both;
+  }
+  #header-desktop nav > .menu > .menu-item > a.menu-link {
+    background: linear-gradient(var(--book-seal) 0 0) center bottom / 0 1px no-repeat;
+    transition: background-size 220ms var(--folio-ease);
+    &:is(:hover, :focus-visible) { background-size: 100% 1px; }
+  }
+  #toc-auto .toc-content a.active {
+    animation: marker-enter 260ms var(--folio-ease);
+  }
+  .archive-item-date { transition: color 220ms ease; }
+  .archive-item:is(:hover,:focus-within) .archive-item-date {
+    color: var(--book-seal);
+  }
+  .single .content :is(blockquote, .table-wrapper, .highlight) {
+    transition: border-color 250ms ease, box-shadow 250ms ease;
+    &:focus-within { box-shadow: 0 0 0 1px var(--book-rule); }
+  }
+}

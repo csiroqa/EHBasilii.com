@@ -1,0 +1,15 @@
+{{- /* FixIt uses the same term URL on summaries, posts and taxonomy cards. */ -}}
+{{- $technical := slice "技術" "Tech" "Rēs Technicae" -}}
+{{- $sample := slice "範例" "見本" "Sample" "Specimen" "Spécimen" "Δεῖγμα" -}}
+<style>
+  {{- range hugo.Sites -}}
+    {{- range .Taxonomies.categories -}}
+      {{- $term := .Page -}}
+      {{- if in $technical $term.LinkTitle }}
+        a[href="{{ $term.RelPermalink | safeCSS }}"] { --category-symbol: url("/images/folio-technical.svg"); }
+      {{- else if in $sample $term.LinkTitle }}
+        a[href="{{ $term.RelPermalink | safeCSS }}"] { --category-symbol: url("/images/folio-sample.svg"); }
+      {{- end -}}
+    {{- end -}}
+  {{- end }}
+</style>

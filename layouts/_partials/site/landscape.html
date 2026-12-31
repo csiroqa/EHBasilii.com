@@ -1,0 +1,70 @@
+{{- $axis := hugo.Data.folio.axis -}}
+<svg class="journal-view" style="--gate-axis: {{ $axis }}" viewBox="0 0 640 320" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="moon-gate">
+      <circle cx="{{ $axis }}" cy="160" r="151"/>
+      <path d="M0 80H{{ $axis }}V255H0Z"/>
+    </clipPath>
+    <linearGradient id="water" x2="1" y2="0">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".38" stop-color="white"/>
+    </linearGradient>
+    <mask id="shore"><rect width="640" height="320" fill="url(#water)"/></mask>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="currentColor" stop-opacity=".62"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity=".04"/>
+    </linearGradient>
+    <pattern id="etch" width="4" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+      <path d="M1 0v6" stroke="currentColor" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="bank" x2="0" y2="1">
+      <stop stop-color="currentColor" stop-opacity=".88"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity=".62"/>
+    </linearGradient>
+    <g id="pine" stroke="currentColor" stroke-linecap="round">
+      <path d="M0 0q-2-10 0-18l-2-15 2-13M0-12l-9-7m9 2 10-6M-2-26l-7-4m8 2 6-6" stroke-width="2"/>
+      <path fill="currentColor" d="M-21-18q4-3 7-2 3-6 8-3l5 4-10 2zm22-4 6-5 4 1 3-2 8 5-12 1zm-18-7 5-5 3 1 3-2 6 5zm16-5 6-6 4 2 6 4-9 1zm-8-7 7-7 3 1 6 5z"/>
+    </g>
+  </defs>
+  <circle cx="{{ $axis }}" cy="160" r="151" stroke="currentColor" stroke-opacity=".34" stroke-dasharray="286 700" transform="rotate(-151 {{ $axis }} 160)" stroke-width="1.25"/>
+  <g clip-path="url(#moon-gate)" mask="url(#shore)">
+  <g transform="translate(0 34)">
+  <circle cx="{{ $axis }}" cy="59" r="{{ hugo.Data.folio.sun }}" fill="var(--book-seal)" opacity=".72"/>
+  {{/* Three receding banks. Use the same coordinates for ridge and hatching. */}}
+  <g fill="url(#mist)" stroke="currentColor" stroke-width=".75" stroke-linejoin="round">
+    <path opacity=".42" d="M0 178 76 151 103 153 144 126 161 128 193 102 209 106 236 83 247 88 276 61 291 67 306 85 318 82 350 111 362 106 399 132 436 105 475 140V176H0Z"/>
+    <path opacity=".65" d="M55 185 137 164 175 162 212 141 234 143 266 119 281 122 305 97 319 104 332 95 346 111 359 115 389 146 440 161V185Z"/>
+    <path d="M204 187 268 166 289 168 326 145 341 148 376 124 389 128 421 93 435 96 457 65 471 69 490 39 501 48 512 33 528 51 554 107V187Z"/>
+  </g>
+  <g fill="url(#etch)" opacity=".44">
+    <path d="M175 162 212 141 234 143 266 119 281 122 305 97 285 137 261 143 251 152 223 151Z"/>
+    <path d="M289 168 326 145 341 148 376 124 389 128 421 93 435 96 457 65 434 118 417 125 398 147 362 146 346 157Z"/>
+    <path d="M512 33 478 104 455 117 437 145 484 124 505 88 521 70Z"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1" opacity=".54">
+    <path d="M276 61 261 89 241 99M291 67l9 23M332 95l-19 32-26 11M490 39l-25 59-24 16M512 33l-16 53-18 17M528 51l-2 26 12 17"/>
+    <path d="M35 187h151m17 0h92m27 0h103M131 197h79m-36 12h47m74-11h76m-40 10h48M94 178h64m65-2h97m-8 7h86"/>
+  </g>
+  <path class="journal-birds" d="M155 99q5-2 10 3 3-6 10-6m11-16q7-2 12 4 4-8 13-8m9-16q5 0 8 4 5-6 11-5" stroke="currentColor" opacity=".6" stroke-width="1.7"/>
+  {{/* The boat sits in the unbroken light between the shores. */}}
+  <g class="journal-boat" fill="currentColor" opacity=".89" transform="translate(239 204)">
+    <path d="M-8-3Q16 2 50-4L40 3H1ZM3-3l7-7h15l6 7Z"/>
+    <circle cx="37" cy="-13" r="1.9"/>
+    <path d="M34-4l2-7h3l3 7Z"/>
+    <path d="M37-9l16 13" stroke="currentColor" stroke-width="1.1"/>
+    <path opacity=".5" d="M-26 7h68L2 9zm29 6h26l-20 1.5z"/>
+  </g>
+  <path fill="url(#bank)" d="M326 211 365 204 380 193 404 190 431 174 450 177 477 155 501 150 528 121 559 126V231L509 229 479 219 446 217 428 213 446 210 409 206 384 211Z"/>
+  <g fill="currentColor" opacity=".48">
+    <path d="M334 217h91l-21 1.5h-51zm60 12h58l-15 1.5h-31zm-79 10h42l-12 1.5h-19zm-60-13h72l-12 1.5h-35z"/>
+  </g>
+  <g opacity=".93">
+    <use href="#pine" transform="translate(396 193) scale(.52)"/>
+    <use href="#pine" transform="translate(427 180) rotate(7) scale(.87)"/>
+    <use href="#pine" transform="translate(453 177) scale(-.49 .49)"/>
+    <use href="#pine" transform="translate(485 157) rotate(-9) scale(1.17)"/>
+    <use href="#pine" transform="translate(507 149) scale(.63)"/>
+    <use href="#pine" transform="translate(535 137) rotate(8) scale(-1.42 1.42)"/>
+  </g>
+  </g></g>
+</svg>

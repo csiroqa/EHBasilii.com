@@ -1,0 +1,69 @@
+// A horizontal weave marks a pause. The circular seal closes the article.
+@mixin ornament($name, $width, $height) {
+  display: block;
+  width: $width;
+  height: $height;
+  pointer-events: none;
+  background: var(--book-seal);
+  mask: url("/images/folio-#{$name}.svg") center / contain no-repeat;
+}
+
+article.page.single {
+  // Reuse FixIt's permalink as a marginal pilcrow aligned to the first line.
+  > .content > h2.heading-element {
+    position: relative;
+    > a.heading-mark {
+      order: -1;
+      flex: none;
+      justify-content: start;
+      width: 1em;
+      height: 1.45em;
+      padding: 0;
+      opacity: 1;
+      text-decoration: none;
+      svg { display: none; }
+      &::before {
+        content: "¶";
+        color: var(--book-seal) !important;
+        font: 400 1em/1 "Gentium Book Plus", serif;
+        transform: translateY(-.12em);
+      }
+      &:is(:hover, :focus-visible) {
+        &::before { position: absolute; opacity: 0; }
+        svg { display: block; }
+      }
+      @media screen and (min-width: 1200px) {
+        justify-content: center;
+        width: 1.45em;
+        position: absolute;
+        inset-inline-end: 100%;
+        top: 0;
+      }
+    }
+  }
+
+  > .content > hr:not(.awesome-hr) {
+    @include ornament(pause, min(9rem, 60%), 1.25rem);
+    margin: 2em auto;
+    // A break immediately above a heading already announces the new section.
+    &:has(+ :is(h2, h3)) { margin-block-end: 1.2em; }
+    + :is(h2, h3) { margin-block-start: 0; }
+  }
+  > .post-footer::before {
+    content: "";
+    @include ornament(close, min(12.5rem, 65%), 3.1rem);
+    margin: 2.6rem auto 2.1rem;
+    break-inside: avoid;
+  }
+}
+
+@media (forced-colors: active) {
+  article.page.single > .post-footer::before {
+    display: none;
+  }
+  article.page.single > .content > hr:not(.awesome-hr) {
+    mask: none;
+    height: 0;
+    border-top: 1px solid CanvasText;
+  }
+}

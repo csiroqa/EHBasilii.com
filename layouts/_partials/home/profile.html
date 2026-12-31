@@ -1,0 +1,18 @@
+{{- $lang := .Language.Lang -}}
+{{- $recent := dict "zh" "近作" "ja" "新着記事" "en" "Recent writing" "fr" "Articles récents" "la" "Scripta recentia" "grc" "Νεώτατα" -}}
+<div class="journal-head">
+  {{ partial "site/landscape.html" . }}
+  <div class="journal-byline">
+    <a href="{{ "archives/" | relLangURL }}" title="{{ T "archives" }}"><img src="{{ .Site.Params.home.profile.avatar_url | relURL }}" alt="{{ .Site.Params.author.name }}" width="42" height="42"></a>
+    <span>{{ .Site.Params.author.name }}</span>
+  </div>
+  <h1>{{ range $i, $word := split .Site.Title " " }}{{ if $i }} {{ end }}<span>{{ $word }}</span>{{ end }}</h1>
+  <div class="journal-contact">
+    {{ with .Site.Params.social.email }}<a href="mailto:{{ . }}"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email</a>{{ end }}
+    {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a>{{ end }}
+  </div>
+</div>
+<div class="journal-index">
+  <strong>{{ index $recent $lang | default "Recent writing" }}</strong>
+  <a href="{{ "archives/" | relLangURL }}">{{ T "archives" }} <span aria-hidden="true"></span></a>
+</div>
