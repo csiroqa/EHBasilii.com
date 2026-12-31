@@ -1,0 +1,104 @@
+#folio {margin:1.6rem 0; text-align:center}
+#folio button, #folio-select button {
+  font:inherit; color:inherit; background:transparent; border:0; cursor:pointer;
+  padding:.48rem .78rem; line-height:1.4; letter-spacing:.03em
+}
+#folio button {color:var(--book-seal); border-block:1px solid var(--book-rule)}
+#folio button:hover {border-color:currentColor}
+#folio-select {
+  position:fixed; inset:auto; margin:0; padding:.18rem .28rem; overflow:visible;
+  color:var(--fi-global-font-color); background:var(--fi-global-background-color);
+  border:0; border-radius:.45rem; box-shadow:0 0 0 1px var(--book-rule),0 4px 14px #20190714;
+  font:inherit; font-size:.92rem; white-space:nowrap; user-select:none; -webkit-user-select:none
+}
+#folio-select [hidden] {display:none}
+#folio-select button:not([hidden]) {
+  display:inline-flex; align-items:center; gap:.46em; vertical-align:middle;
+  border-radius:.26rem; padding:.48rem .62rem; font-weight:400; letter-spacing:.04em
+}
+#folio-select button:is(:hover,:focus-visible) {color:var(--book-seal); background:var(--fi-global-border-color-light)}
+#folio-select button:focus-visible {outline:1px solid var(--book-seal); outline-offset:-1px}
+#folio-select svg {width:1.1em; height:1.1em; fill:none; stroke:currentColor; stroke-width:1.35; stroke-linejoin:round}
+#folio-select .ink {stroke:light-dark(#e6be42,#d3a643)}
+#content {--folio-marker:light-dark(#ffde576b,#e1ac324d)}
+#content ::highlight(folio-marker), #content::highlight(folio-marker) {
+  background-color:var(--folio-marker);
+  text-decoration:overline .025lh solid var(--folio-marker)
+}
+#folio-select[data-margin] {
+  background:transparent; box-shadow:none; padding:0 .76rem 0 0; border-radius:0;
+  color:var(--fi-global-font-secondary-color);
+  border-inline-end:1px solid var(--book-rule)
+}
+#folio-select[data-margin]::after {
+  content:""; position:absolute; right:-3.5px; top:calc(50% - 3px); width:6px; height:6px;
+  transform:rotate(45deg); background:var(--book-seal); box-shadow:0 0 0 3px var(--fi-global-background-color)
+}
+#folio-select[data-margin] button:not([hidden]) {
+  display:flex; width:100%; gap:.7em; padding:.38rem .55rem; letter-spacing:.08em
+}
+#folio-select[data-margin] button:is(:hover,:focus-visible) {background:transparent; color:var(--book-seal)}
+#folio-select[data-margin] [data-excerpt] {color:var(--book-seal)}
+#folio-select[data-touch] {margin-bottom:env(safe-area-inset-bottom)}
+#folio-select[data-touch] button {min-height:44px}
+@media (max-width:480px) {
+  #folio-select {font-size:.9rem}
+  #folio-select button:not([hidden]) {padding-inline:.54rem}
+}
+@media (max-width:365px) {
+  #folio-select button svg {display:none}
+}
+@supports not selector(:popover-open) {#folio-select {z-index:10000}}
+@media(prefers-reduced-motion:no-preference) {
+  #folio-select:not([hidden]) {animation:folio-enter .12s ease-out}
+  @keyframes folio-enter {from {opacity:0; transform:translateY(2px)}}
+}
+#folio-proof button, #folio-proof select {
+  font:inherit; color:inherit; background:transparent; border:1px solid currentColor;
+  border-radius:.3rem; padding:.48rem .85rem; cursor:pointer; line-height:1.4
+}
+#folio-proof [data-save] {color:#faf8f1; background:#354e59}
+#folio-proof details {grid-column:1/-1; border-top:1px solid #d9d3c7; padding-top:.6rem}
+#folio-proof summary {cursor:pointer; font-size:15px; color:#354e59}
+#folio-proof details label {display:flex; margin-top:.55rem; font-size:14px}
+#folio-proof details input {width:18px; height:18px; accent-color:#354e59}
+#folio-proof .folio-fonts {min-width:0; margin:.8rem 0; border:1px solid #d9d3c7; padding:.5rem; font-size:14px}
+#folio-proof .folio-fonts input {min-width:0; width:65%; height:auto; padding:.4rem; color:inherit; background:#fff; border:1px solid #bdb7a9; border-radius:.3rem; font:16px system-ui}
+#folio-proof .folio-fonts small {display:block; margin-top:.5rem; overflow-wrap:anywhere}
+#folio-proof #folio-font-note {color:#983f32}
+#folio-proof [role=status] {min-height:1.5em; font-variant-numeric:tabular-nums}
+#folio-proof [hidden], #folio-select[hidden] {display:none}
+#folio-proof {width:min(900px,95vw); max-height:94dvh; padding:0; border:0; border-radius:10px;
+  background:#faf8f1; color:#302c25; font:16px/1.5 system-ui,sans-serif; margin:auto; text-align:left}
+#folio-proof::backdrop {background:rgba(20,21,18,.62)}
+body:has(#folio-proof[open]) {overflow:hidden}
+#folio-proof header, #folio-proof footer, #folio-proof label, .proof-pages {
+  display:flex; align-items:center; justify-content:space-between; gap:.6rem
+}
+#folio-proof header, #folio-proof footer {position:static; padding:.8rem 1.25rem; background:inherit; height:auto; width:auto}
+#folio-proof footer {justify-content:flex-end; flex-wrap:wrap}
+#folio-proof [data-close], .proof-pages button {font-size:23px; border:none; padding:0 .6rem}
+#folio-proof button:disabled {opacity:.36; cursor:default}
+#folio-proof button:enabled:hover {box-shadow:inset 0 0 0 2px #8a907e}
+.proof-grid {display:grid; grid-template-columns:minmax(0,1fr) 285px}
+.proof-paper {background:#e4e1d8; padding:20px; display:grid; justify-items:center; gap:12px; align-content:center; min-width:0; grid-template-columns:minmax(0,1fr)}
+#folio-proof canvas {display:block; width:auto; height:auto; max-height:60dvh; max-width:100%; box-shadow:0 5px 16px #302c2526}
+.proof-pages {font-size:13px; font-variant-numeric:tabular-nums}
+#folio-proof section {padding:1.2rem; display:flex; flex-direction:column; gap:1rem}
+#folio-proof select {font-size:14px; width:68%; border-color:#bdb7a9; background:#faf8f1}
+#folio-proof small, #folio-proof [role=status] {font-size:13px; color:#67594a}
+@media(min-width:681px) {
+  #folio-proof section {max-height:68dvh; overflow:auto}
+}
+@media(max-width:680px){
+  .proof-grid {display:block}
+  #folio-proof canvas {max-height:40dvh}
+  .proof-paper {padding:12px; gap:6px}
+  #folio-proof section {display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:12px}
+  #folio-proof label {display:grid; gap:2px; font-size:13px}
+  #folio-proof select {width:100%; padding:.4rem}
+  #folio-proof small, #folio-proof [role=status] {grid-column:1/-1}
+  #folio-proof :empty:is(small,[role=status]) {display:none}
+  #folio-proof footer {padding:8px; gap:5px}
+  #folio-proof footer button {font-size:13px; padding:.55rem .45rem}
+}

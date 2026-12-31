@@ -1,0 +1,41 @@
+{{- $share := dict "Page" . "Key" "share" | partial "function/param.html" -}}
+{{- if and $share.enable (not .Params.password) -}}
+  {{- $js := resources.Get "js/folio.js" | js.Build (dict "minify" true) | fingerprint -}}
+  {{- $author := .Params.author | default .Site.Params.author -}}
+  {{- if reflect.IsMap $author }}{{ $author = $author.name }}{{ end -}}
+  {{- $rights := .Site.Params.footer.license -}}
+  {{- if eq .Slug "udhr" -}}
+    {{- if in (slice "grc" "la") .Language.Lang -}}
+      {{- $author = printf "United Nations · Translation: %s" $author -}}
+    {{- else -}}
+      {{- $author = cond (eq .Language.Lang "ja") "United Nations · 国際連合広報センター訳" "United Nations" -}}
+    {{- end -}}
+    {{- $rights = "See the edition and rights notice in the source article." -}}
+  {{- end -}}
+  {{- $css := resources.Get "css/folio.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{- $engine := resources.Get "js/folio-engine.js" | js.Build (dict "format" "esm" "minify" true) | fingerprint -}}
+  <div id="folio" data-engine="{{ $engine.RelPermalink }}" data-title="{{ .Title }}" data-summary="{{ .Summary | plainify | htmlUnescape }}"
+       data-author="{{ .Params.folio_author | default $author }}"
+       data-rights="{{ .Params.folio_rights | default $rights | plainify | htmlUnescape }}"
+       data-source="{{ .Permalink }}" data-mark="{{ "images/folio-pause.svg" | relURL }}">
+    <template id="folio-view">{{ partial "site/landscape.html" . }}</template>
+    <button type="button" aria-haspopup="dialog" aria-controls="folio-proof" hidden>{{ if eq .Language.Lang "zh" }}製箋 · 分享為圖片{{ else }}Share as image{{ end }}</button>
+  </div>
+  {{- $zh := eq .Language.Lang "zh" -}}
+  <div id="folio-select" hidden popover="auto" role="group" aria-label="{{ if $zh }}選文操作{{ else }}Selection actions{{ end }}">
+    <button type="button" data-copy-text hidden data-ok="{{ if $zh }}已複製{{ else }}Copied{{ end }}" data-error="{{ if $zh }}複製失敗{{ else }}Failed{{ end }}">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="10" height="12" rx="1"/><path d="M4 14H3V2h10v1"/></svg>
+      <span aria-live="polite">{{ if $zh }}複製{{ else }}Copy{{ end }}</span>
+    </button>
+    <button type="button" data-highlight hidden data-add="{{ if $zh }}標記{{ else }}Highlight{{ end }}" data-remove="{{ if $zh }}取消標記{{ else }}Unmark{{ end }}">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 16h13" stroke-width="3" class="ink"/><path d="m5 13 2-4 7-7 4 4-7 7-4 2Zm2-4 4 4"/></svg>
+      <span></span>
+    </button>
+    <button type="button" data-excerpt aria-haspopup="dialog" aria-controls="folio-proof">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1"/><path d="m2 14 5-5 5 5 3-3 3 3"/><circle cx="13" cy="7" r="1"/></svg>
+      {{ if $zh }}摘錄為圖{{ else }}Share excerpt{{ end }}
+    </button>
+  </div>
+  <script defer src="{{ $js.RelPermalink }}"></script>
+{{- end -}}
