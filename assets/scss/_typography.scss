@@ -1,0 +1,212 @@
+// ==========================================
+// 三、语言切换下拉框 — 字族与字号
+// ==========================================
+// 桌面版为 <ul> 子菜单，手机版为 <select>。
+// 各 <a>/<option> 继承页面 lang 而非自身语言，
+// 故 :lang() 不可用，改用 [href] 属性选择器。
+//
+// 字族策略：
+//   日本語       → Source Han Serif JP
+//   中文         → Source Han Serif SC
+//   English 等   → Source Serif 4
+
+// ── 桌面版 .sub-menu ──
+// 用 [title] 而非 href：当前页显示为 <span title="Name">，
+// 非当前页为 <a title="Name">。zh 为默认语言时其
+// RelPermalink 可能是 / 而非 /zh/，故 href 不可靠。
+
+.language-switch .sub-menu [title="日本語"] {
+  font-size: 16px;
+  font-family: "Source Han Serif JP", "Source Han Serif", serif;
+}
+
+.language-switch .sub-menu [title="中文"] {
+  font-size: 16px;
+  font-family: "Source Han Serif SC", "Source Han Serif", serif;
+}
+
+.language-switch .sub-menu [title="English"] {
+  font-size: 17px;
+  font-family: "Source Serif 4", serif;
+}
+
+.language-switch .sub-menu [title="français"] {
+  font-size: 17px;
+  font-family: "Source Serif 4", serif;
+}
+
+.language-switch .sub-menu [title="Latīnum"] {
+  font-size: 17px;
+  font-family: "Source Serif 4", serif;
+}
+
+.language-switch .sub-menu [title="Ἑλλάς"] {
+  font-size: 17px;
+  font-family: "Source Serif 4", serif;
+}
+
+// ── 移除语言子菜单滚动条 ──
+// Keep FixIt's absolute dropdown anchored outside the scrollable nav.
+#header-desktop .header-wrapper .menu > .language-switch {
+  &:focus-within > .sub-menu {
+    display: block;
+    translate: calc(1.75rem - 100%) 0;
+  }
+  .sub-menu {
+    max-height: min(60vh, calc(100dvh - var(--fi-header-height, 56px) - 1rem));
+    .menu-item {
+      height: auto;
+      max-width: min(16rem, 85vw);
+      white-space: normal;
+      line-height: 1.5;
+      > :is(a, span) { display: block; padding: .45rem .55rem; }
+      a:is(:hover, :focus-visible) { background: var(--fi-selection-color); outline-offset: -2px; }
+      span { color: var(--book-seal); }
+    }
+  }
+}
+
+// ── 手机版 <select> ──
+// 中文的 value 在 zh 页面为 /，在非 zh 页面为 /zh/，用 textContent 无法选择，故同时覆盖两种情况。
+
+#language-select option[value="/"] {
+  font-size: 16px;
+  font-family: "Source Han Serif SC", "Source Han Sans SC", "Source Han Serif", serif;
+}
+
+#language-select option[value^="/zh/"] {
+  font-size: 16px;
+  font-family: "Source Han Serif SC", "Source Han Sans SC", "Source Han Serif", serif;
+}
+
+#language-select option[value^="/ja/"] {
+  font-size: 16px;
+  font-family: "Source Han Serif JP", "Source Han Serif", serif;
+}
+
+#language-select option[value^="/en/"] {
+  font-size: 17px;
+  font-family: "Source Serif 4", serif;
+}
+
+#language-select option[value^="/fr/"] {
+  font-size: 17px;
+  font-family: "Source Serif 4", serif;
+}
+
+#language-select option[value^="/la/"] {
+  font-size: 17px;
+  font-family: "Source Serif 4", serif;
+}
+
+#language-select option[value^="/grc/"] {
+  font-size: 17px;
+  font-family: "Source Serif 4", serif;
+}
+
+// ==========================================
+// 四、链接覆写
+// ==========================================
+// FixIt 的 link mixin 在编译期将 SCSS 变量展开为 light-dark()，绕过了 CSS 自定义属性，故需以选择器直接覆写。
+
+a,
+a::before,
+a::after {
+  color: light-dark(#4f6782, #c4ae80) !important;
+}
+
+a:active,
+a:hover {
+  color: light-dark(#3a4f66, #dac898) !important;
+}
+
+.menu-link {
+  color: light-dark(#2d2822, #e3ddd3) !important;
+}
+
+.menu-link:active,
+.menu-link:hover {
+  color: light-dark(#4f6782, #c4ae80) !important;
+}
+
+.single .content a,
+.single .content a::before,
+.single .content a::after {
+  color: light-dark(#4f6782, #c4ae80) !important;
+}
+
+.single .content a:active,
+.single .content a:hover {
+  color: light-dark(#3a4f66, #dac898) !important;
+}
+
+// ==========================================
+// 五、字体系统
+// ==========================================
+
+$font-mono: "Iosevka Fixed Slab", "Cascadia Mono", "JetBrains Mono",
+  "SFMono-Regular", "Consolas",
+  "Liberation Mono", monospace;
+
+body {
+  font-family: "Gentium Book Plus", serif;
+  font-size: 20px;
+  line-height: 1.8;
+  font-variant-numeric: oldstyle-nums;
+  font-variant-ligatures: common-ligatures;
+  font-kerning: normal;
+}
+
+// 站底字号
+footer.footer {
+  font-size: 16px;
+}
+
+:lang(zh) body {
+  font-family: "Source Serif 4", "Source Serif", "Source Han Serif SC", "Source Han Serif", serif;
+  font-size: 18.7px;
+  font-variant-numeric: normal;
+}
+
+:lang(ja) body {
+  font-family: "Source Serif 4", "Source Serif", "Source Han Serif JP", "Source Han Serif", serif;
+  font-size: 18.7px;
+  font-variant-numeric: normal;
+}
+
+article {
+  line-height: 1.8;
+  word-spacing: 0.03em;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  line-break: strict;
+  widows: 2;
+  orphans: 2;
+  text-wrap: pretty;
+}
+
+:lang(zh) article,
+:lang(ja) article {
+  hyphens: none;
+  hanging-punctuation: first allow-end;
+}
+
+code,
+pre,
+kbd,
+samp,
+.code-block,
+.highlight {
+  font-family: $font-mono;
+}
+
+blockquote {
+  font-style: italic;
+}
+
+.home-avatar img {
+  box-shadow: 0 0 0 0.3618em light-dark(rgba(45, 40, 34, 0.04), rgba(227, 221, 211, 0.04)) !important;
+}

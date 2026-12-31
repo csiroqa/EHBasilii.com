@@ -1,3 +1,6 @@
+[recentWriting]
+other = "Scripta recentia"
+
 # Translations for Latin
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
@@ -69,17 +72,16 @@ more = "Plūra"
 # === partials/header.html ===
 [header]
 selectLanguage = "Linguam Ēlige"
-noMoretTranslations = "Nūllae plūrēs trānslātiōnēs"
+noTranslations = "Nūllae plūrēs trānslātiōnēs"
 switchTheme = "Thēma Mūtā"
 # === partials/header.html ===
 
 # === partials/footer.html ===
 [footer]
-poweredBySome = "Fultus ab {{ .Hugo }} | Thēma - {{ .Theme }}"
+poweredBySome = "Fultus ab {{ .Hugo }} | Thēma - mūtātum {{ .Theme }}"
 siteUV = "Vīsitātōrēs tōtī"
 sitePV = "Vīsitātiōnēs tōtae"
 siteRunning = "Situs currit ..."
-themeEdited = "mūtātum"
 # === partials/footer.html ===
 
 # === partials/comment.html ===

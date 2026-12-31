@@ -1,3 +1,6 @@
+[recentWriting]
+other = "Νεώτατα"
+
 # Translations for Ancient Greek (Attic)
 # Ἀττικαὶ μεταφράσεις
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
@@ -68,17 +71,16 @@ more = "Πλείω"
 # === partials/header.html ===
 [header]
 selectLanguage = "Γλῶτταν Ἓλοῦ"
-noMoretTranslations = "Οὐκ εἰσὶν ἄλλαι μεταφράσεις"
+noTranslations = "Οὐκ εἰσὶν ἄλλαι μεταφράσεις"
 switchTheme = "Θέμα Μετάβαλε"
 # === partials/header.html ===
 
 # === partials/footer.html ===
 [footer]
-poweredBySome = "Ὑπὸ {{ .Hugo }} κινούμενον | Θέμα - {{ .Theme }}"
+poweredBySome = "Ὑπὸ {{ .Hugo }} κινούμενον | Θέμα - μεταβεβλημένον {{ .Theme }}"
 siteUV = "Ἐπισκέπται σύμπαντες"
 sitePV = "Ἐπισκέψεις σύμπασαι"
 siteRunning = "Ὁ τόπος λειτουργεῖ ..."
-themeEdited = "μεταβεβλημένον"
 # === partials/footer.html ===
 
 # === partials/comment.html ===

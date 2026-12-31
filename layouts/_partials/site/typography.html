@@ -1,33 +1,15 @@
+{{- $han := resources.Get "css/han.css" | resources.ExecuteAsTemplate "css/han.css" . | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $han.RelPermalink }}">
 {{- if and .IsPage .File (eq .Section "posts") -}}
   {{- $lang := .Language.Lang -}}
-  {{- if in (slice "zh" "ja") $lang -}}
-    {{- $path := .File.Path | replaceRE "\\\\" "/" -}}
-    {{- with index hugo.Data.fonts $path -}}
-      <style>
-        @font-face {
-          font-family: "Source Han Page";
-          src: url("/fonts/page-subsets/{{ . }}.woff2") format("woff2");
-          font-weight: 400;
-          font-display: swap;
-        }
-        .single .content:lang({{ $lang }}) {
-          font-family: "Source Serif 4", "Source Serif", "Source Han Page",
-            "Source Han Serif {{ if eq $lang "ja" }}JP{{ else }}SC{{ end }}", "Source Han Serif", serif;
-        }
-      </style>
-    {{- else -}}
-      {{- warnf "Missing page font for %s. Run python scripts/subsets.py" $path -}}
-    {{- end -}}
-  {{- else -}}
-    {{- $words := dict "en" "characteristically" "fr" "anticonstitutionnellement" "la" "incomprehensibiliter" "grc" "ἀνθρωπομορφισμός" -}}
-    {{- with index $words $lang -}}
-      <script data-cfasync="false" src="{{ "js/hyphenopoly/Hyphenopoly_Loader.js" | relURL }}"></script>
-      <script data-cfasync="false">
-        window.Hyphenopoly?.config?.({
-          require: { [{{ $lang }}]: {{ . }} },
-          setup: { hide: "none", selectors: { ".single .content p": {}, ".single .content li": {} } }
-        });
-      </script>
-    {{- end -}}
+  {{- $words := dict "en" "characteristically" "fr" "anticonstitutionnellement" "la" "incomprehensibiliter" "grc" "ἀνθρωπομορφισμός" -}}
+  {{- with index $words $lang -}}
+    <script data-cfasync="false" src="{{ "js/hyphenopoly/Hyphenopoly_Loader.js" | relURL }}"></script>
+    <script data-cfasync="false">
+      window.Hyphenopoly?.config?.({
+        require: { [{{ $lang }}]: {{ . }} },
+        setup: { hide: "none", selectors: { ".single .content p": {}, ".single .content li": {} } }
+      });
+    </script>
   {{- end -}}
 {{- end -}}

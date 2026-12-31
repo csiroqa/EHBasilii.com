@@ -6,7 +6,7 @@
      `prefers-color-scheme` support in favicon contexts is uneven (WebKit 309949)
      and engines disagree about `media` on `<link rel="icon">`, so the mark is
      synced from the same state the theme switcher drives. */ -}}
-{{- if not .Site.Params.app.no_favicon -}}
+{{- if .Site.Params.app.svg_favicon -}}
   {{- $relURL := relURL "" -}}
   {{- with .Site.Params.app.svg_favicon -}}
     {{- $svgDark := replace . ".svg" "-dark.svg" -}}

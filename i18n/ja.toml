@@ -1,2 +1,5 @@
+[recentWriting]
+other = "新着記事"
+
 [footer]
-themeEdited = "編集版"
+poweredBySome = "{{ .Hugo }} によって強力に駆動されています | テーマ - 編集版 {{ .Theme }}"

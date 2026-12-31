@@ -1,2 +1,5 @@
+[recentWriting]
+other = "Recent writing"
+
 [footer]
-themeEdited = "edited"
+poweredBySome = "Powered by {{ .Hugo }} | Theme - edited {{ .Theme }}"

@@ -1,11 +1,14 @@
 """Generate CJK fonts or --gentium, or verify all committed subsets with --check."""
 import argparse
+from collections import Counter
 import hashlib
+from html import unescape
 import json
 import os
 from pathlib import Path
 import re
 import tempfile
+import tomllib
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -13,7 +16,7 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "static/fonts"
 MAP = ROOT / "data/fonts.json"
-CJK = re.compile(r"[⺀-ㇿ㐀-䶿一-鿿豈-﫿！-￯𠀀-𲎯，。、；：？！—…·′″‹›─]")
+CJK = re.compile(r"[⺀-ㇿ㈀-㏿㐀-䶿一-鿿豈-﫿！-￯𠀀-𲎯，。、；：？！—…·′″‹›─]")
 
 
 def characters(path):
@@ -21,29 +24,67 @@ def characters(path):
 
 
 def plan():
-    shared = characters(ROOT / "hugo.toml")
-    common = {"SC": shared | characters(ROOT / "i18n/zh.toml"),
-              "JP": shared | characters(ROOT / "i18n/ja.toml")}
-    pages, jobs = {}, {}
-    for path in sorted((ROOT / "content").rglob("*.md")):
-        text = path.read_text(encoding="utf-8")
-        if re.search(r"(?mi)^draft\s*[:=]\s*true\s*$", text.split("---", 2)[1] if text.startswith("---") else ""):
+    config = tomllib.loads((ROOT / "hugo.toml").read_text("utf-8"))
+    languages = config.pop("languages")
+    shared = set(CJK.findall(str(config)))
+    core = {"SC": shared | characters(ROOT / "i18n/zh.toml"),
+            "JP": shared | characters(ROOT / "i18n/ja.toml")}
+    articles = {"SC": {}, "JP": {}}
+    for lang, options in languages.items():
+        core["JP" if lang == "ja" else "SC"].update(CJK.findall(str(options)))
+    for path in (ROOT / "content").rglob("*.md"):
+        text = unescape(path.read_text("utf-8"))
+        meta, article = "", text
+        if text.startswith(("---\n", "+++\n")):
+            meta, _, article = text[4:].partition("\n" + text[:3])
+        if re.search(r"(?mi)^draft\s*[:=]\s*true\s*$", meta):
             continue
-        lang = path.stem.split(".")[-1] if "." in path.stem else "zh"
-        region = "JP" if lang == "ja" else "SC"
-        chars = set(CJK.findall(text))
-        common[region].update(chars)
-        if lang not in ("zh", "ja") or not chars:
-            continue
-        key = hashlib.sha256((region + "".join(sorted(chars))).encode()).hexdigest()[:16]
-        pages[path.relative_to(ROOT / "content").as_posix()] = key
-        jobs[f"page-subsets/{key}.woff2"] = ("Serif", "Regular", region, chars)
-    for region, chars in common.items():
-        for family in (("Serif", "Sans") if region == "SC" else ("Serif",)):
+        region = "JP" if path.stem.endswith(".ja") else "SC"
+        preview = article.split("<!--more-->", 1)[0] if "<!--more-->" in article else article[:160]
+        core[region].update(CJK.findall(meta + preview))
+        articles[region][path] = set(CJK.findall(article))
+
+    jobs = {}
+    for region, initial in core.items():
+        counts = Counter(ch for chars in articles[region].values() for ch in chars - initial)
+        extra = set(counts)
+        blocks = [("Serif", "", initial), ("Sans", "", initial | extra)]
+        # Isolate large article-specific repertoires, keeping small sets in one shared file.
+        for path, chars in sorted(articles[region].items()):
+            unique = {ch for ch in chars if counts[ch] == 1}
+            if len(unique) >= 100 and len(articles[region]) > 1:
+                key = hashlib.sha256(path.relative_to(ROOT).as_posix().encode()).hexdigest()[:12]
+                blocks.append(("Serif", f"-body-{key}", unique))
+                extra -= unique
+        blocks.append(("Serif", "-body", extra))
+        for family, suffix, chars in blocks:
+            if not chars or (family == "Sans" and region == "JP"):
+                continue
             for weight in ("Regular", "Bold"):
-                name = f"SourceHan{family}{region}-{weight}.woff2"
+                name = f"SourceHan{family}{region}{suffix}-{weight}.woff2"
                 jobs[f"source-han-{family.lower()}-{region.lower()}/{name}"] = (family, weight, region, chars)
-    return pages, jobs
+    return jobs
+
+
+def unicode_range(chars):
+    spans = []
+    for code in sorted(map(ord, chars)):
+        if spans and spans[-1][1] + 1 == code:
+            spans[-1][1] = code
+        else:
+            spans.append([code, code])
+    return ",".join(f"U+{a:X}-{b:X}" if a != b else f"U+{a:X}" for a, b in spans)
+
+
+def manifest(jobs, fonts):
+    faces = {}
+    for name, (family, weight, region, chars) in jobs.items():
+        key = name.rsplit("-", 1)[0]
+        face = faces.setdefault(key, {"family": f"Source Han {family} {region}",
+                                      "range": unicode_range(chars) if family == "Serif" else ""})
+        digest = hashlib.sha256((fonts / name).read_bytes()).hexdigest()[:16]
+        face[weight] = f"/fonts/{name}?v={digest}"
+    return faces
 
 
 def verify(path, family, weight, region, chars):
@@ -51,9 +92,9 @@ def verify(path, family, weight, region, chars):
         expected = "Source Han " + family + (" SC" if region == "SC" else "")
         if font["name"].getDebugName(1) != expected or font["OS/2"].usWeightClass != (700 if weight == "Bold" else 400):
             raise ValueError(f"Wrong face: {path}")
-        missing = chars - set(map(chr, font.getBestCmap()))
-        if missing:
-            raise ValueError(f"{path} missing {sorted(missing)}")
+        actual = set(map(chr, font.getBestCmap()))
+        if actual != chars:
+            raise ValueError(f"{path} missing {sorted(chars - actual)}, extra {len(actual - chars)}")
 
 
 def gentium(source=None):
@@ -81,26 +122,58 @@ def gentium(source=None):
                 raise ValueError(f"{path} missing {sorted(map(chr, missing))}")
 
 
+def western(source):
+    # Preserve the original UI repertoire. Include Latin, Greek and symbols
+    # from articles, including numeric entities and smart punctuation.
+    chars = set("“”‘’…–—«»")
+    for path in (ROOT / "content").rglob("*.md"):
+        chars.update(unescape(path.read_text("utf-8")))
+    for family, folder in (("SourceSans3","source-sans-3"), ("SourceSerif4","source-serif-4")):
+        for weight in ("Regular", "Bold"):
+            dest = FONTS / folder / f"{family}-{weight}.woff2"
+            with TTFont(dest) as old:
+                keep = set(old.getBestCmap())
+            with TTFont(source / f"{dest.stem}.ttf", recalcTimestamp=False) as font:
+                options = subset.Options()
+                options.layout_features = ["*"]
+                worker = subset.Subsetter(options=options)
+                worker.populate(unicodes=keep | set(map(ord, chars)))
+                worker.subset(font)
+                if not keep.issubset(font.getBestCmap()):
+                    raise ValueError(f"Lost existing characters in {dest}")
+                font.flavor = "woff2"
+                font.save(dest)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
+    mode.add_argument("--western", action="store_true", help="Extend Source Sans and Serif from TTFs")
     mode.add_argument("--gentium", action="store_true", help="Rebuild Gentium Book Plus from TTFs in --fonts")
     parser.add_argument("--fonts", type=Path, default=os.getenv("SOURCE_HAN_DIR", "C:/Windows/Fonts"))
     args = parser.parse_args()
+    if args.western:
+        western(args.fonts)
+        return
     if args.gentium:
         gentium(args.fonts)
         return
-    pages, jobs = plan()
+    jobs = plan()
     if args.check:
         gentium()
-        if json.loads(MAP.read_text("utf-8")) != pages:
-            raise SystemExit("Stale data/fonts.json. Run python scripts/subsets.py")
         for name, job in jobs.items():
             verify(FONTS / name, *job)
+        if json.loads(MAP.read_text("utf-8")) != manifest(jobs, FONTS):
+            raise SystemExit("Stale data/fonts.json. Run python scripts/subsets.py")
     else:
         with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
             for name, (family, weight, region, chars) in jobs.items():
+                try:
+                    verify(FONTS / name, family, weight, region, chars)
+                    continue
+                except (FileNotFoundError, ValueError):
+                    pass
                 target = Path(tmp) / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 source = args.fonts / f"SourceHan{family}-{weight}.ttc"
@@ -115,10 +188,11 @@ def main():
                 verify(target, family, weight, region, chars)
             for name in jobs:
                 dest = FONTS / name
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                (Path(tmp) / name).replace(dest)
-            MAP.write_text(json.dumps(pages, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Verified {len(jobs)} fonts for {len(pages)} CJK pages.")
+                if (Path(tmp) / name).exists():
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    (Path(tmp) / name).replace(dest)
+            MAP.write_text(json.dumps(manifest(jobs, FONTS), indent=2) + "\n", encoding="utf-8")
+    print(f"Verified {len(jobs)} regional font subsets.")
 
 
 if __name__ == "__main__":

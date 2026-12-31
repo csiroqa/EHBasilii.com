@@ -1,2 +1,5 @@
+[recentWriting]
+other = "Articles récents"
+
 [footer]
-themeEdited = "révisé"
+poweredBySome = "Propulsé par {{ .Hugo }} | Thème - {{ .Theme }} révisé"

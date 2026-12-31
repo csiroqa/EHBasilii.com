@@ -1,0 +1,12 @@
+{{ range hugo.Data.fonts }}
+  {{ $face := . }}
+  {{ range $style, $weight := dict "Regular" 400 "Bold" 700 }}
+    @font-face {
+      font-family: "{{ $face.family }}";
+      src: url("{{ index $face $style }}") format("woff2");
+      font-weight: {{ $weight }};
+      font-display: swap;
+      {{ with $face.range }}unicode-range: {{ . }};{{ end }}
+    }
+  {{ end }}
+{{ end }}

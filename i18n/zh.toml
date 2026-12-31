@@ -1,3 +1,6 @@
+[recentWriting]
+other = "近作"
+
 # Translations for Chinese (generic / 中文（统称）)
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
@@ -67,17 +70,16 @@ more = "更多"
 # === Header ===
 [header]
 selectLanguage = "选择语言"
-noMoretTranslations = "没有更多翻译"
+noTranslations = "没有更多翻译"
 switchTheme = "切换主题"
 # === Header ===
 
 # === Footer ===
 [footer]
-poweredBySome = "由 {{ .Hugo }} 强力驱动 | 主题 - {{ .Theme }}"
+poweredBySome = "由 {{ .Hugo }} 强力驱动 | 主题 - 修改版 {{ .Theme }}"
 siteUV = "总访客数"
 sitePV = "总访问量"
 siteRunning = "网站运行中……"
-themeEdited = "修改版"
 # === Footer ===
 
 # === Comment ===

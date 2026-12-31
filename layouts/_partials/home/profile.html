@@ -1,5 +1,3 @@
-{{- $lang := .Language.Lang -}}
-{{- $recent := dict "zh" "近作" "ja" "新着記事" "en" "Recent writing" "fr" "Articles récents" "la" "Scripta recentia" "grc" "Νεώτατα" -}}
 <div class="journal-head">
   {{ partial "site/landscape.html" . }}
   <div class="journal-byline">
@@ -13,6 +11,6 @@
   </div>
 </div>
 <div class="journal-index">
-  <strong>{{ index $recent $lang | default "Recent writing" }}</strong>
+  <strong>{{ T "recentWriting" }}</strong>
   <a href="{{ "archives/" | relLangURL }}">{{ T "archives" }} <span aria-hidden="true"></span></a>
 </div>

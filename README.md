@@ -9,7 +9,7 @@
 | 站点引擎 | Hugo (Go templates, SCSS pipeline) |
 | 主题 | FixIt（深度定制） |
 | 字体 | 全栈自托管 WOFF2，含 Gentium Book Plus（正文）、Iosevka Fixed Slab（等宽）、Source Serif 4（CJK 降级）、Source Han Serif/Sans SC（CJK 正文与标题）|
-| 字型优化 | [subsets.py](scripts/subsets.py) 按简中和日文字形分别生成正文子集，以区域及字符集的 SHA-256 前缀去重，并检查字重和字符覆盖。 |
+| 字型优化 | [subsets.py](scripts/subsets.py) 分别从 SC 和 JP 字面提取中文与日文字形，宋体通过 `unicode-range` 分块加载。中文简繁选字遵循原稿。 |
 | 站徽图标 | 几何印单一母版 → favicon.svg / .ico / PNG / Safari 剪影全套（[build_mark.py](scripts/mark/build_mark.py)）：按目标尺寸光学配重，16 px 降为「外圆＋九宫栏」简形 |
 | 样式 | SCSS 覆写主题默认变量，CSS `light-dark()` 实现双色板 |
 | 图表 | Mermaid (ESM, CDN 加载)，`look: handDrawn` 手绘风格，多层 SVG（亮色/暗色/中性）+ Panzoom 缩放平移 + 主题切换同步 |
@@ -32,7 +32,15 @@ python scripts/build.py
 
 构建前会校验已提交的字体，无需安装原始 TTC。更新文章后若提示子集过期，运行 `python scripts/subsets.py --fonts <字体目录>`，再重新构建。字体目录默认取 `SOURCE_HAN_DIR` 或 `C:/Windows/Fonts`，需提供 SourceHanSerif 与 SourceHanSans 的 Regular、Bold 四个 TTC。将 `data/fonts.json` 与生成的 WOFF2 一同提交。直接调用 Hugo 会跳过此检查。
 
-图表使用 FixIt 自带的 `js/lib/mermaid.ts`，版本及外观由 `hugo.toml` 和 `assets/scss/custom.scss` 控制。英、法、拉丁及古希腊文文章按语言检测浏览器断词能力，必要时加载本地 Hyphenopoly 字典。
+在每个新克隆中运行一次 `git config --local core.hooksPath .githooks` 启用提交钩子。使用 Python 3.11 或更高版本。在类 Unix 系统上如有需要，先运行 `chmod +x .githooks/pre-commit`。钩子只读取暂存的文章、翻译与配置，自动暂存变化的思源字体及清单。若修改了生成器，需一同暂存。缺少所需原始字体或生成文件有冲突时会中止提交。西文字体仍由 `--western` 和 `--gentium` 单独维护。
+
+图表使用 FixIt 自带的 `js/lib/mermaid.ts`，版本及外观由 `hugo.toml` 和 `assets/scss/_diagrams.scss` 控制。英、法、拉丁及古希腊文文章按语言检测浏览器断词能力，必要时加载本地 Hyphenopoly 字典。
+
+### 性能检查
+
+`python scripts/build.py` 统计各语言首页直接引用的本地 JS、CSS 和中日文首组宋体的文件大小，超出预算时提示。搜索库首次打开搜索时加载。单篇独有的汉字达到 100 个时，生成该文章专用的补充字库。
+
+新增图标或更新 FixIt 后，先用 Hugo 构建，再运行 `python scripts/icons.py public` 和 `python scripts/build.py`。将生成的 `assets/lib/fontawesome-free/all.min.css` 和 `static/fonts/icons/` 一起提交。Font Awesome Free 的授权信息保留在 CSS 文件头。
 
 ## 设计理念：书香（Bookish）
 

@@ -83,19 +83,6 @@
         animation-range-end: 10rem;
       }
     }
-    body:has(article.page.single):not(:has(.reading-progress-bar))::before {
-      content: "";
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 2000;
-      height: 2px;
-      background: linear-gradient(90deg, var(--book-seal), var(--fi-global-link-color));
-      pointer-events: none;
-      transform-origin: left;
-      transform: scaleX(0);
-      animation: ink-line auto linear both;
-      animation-timeline: scroll(root block);
-    }
   }
 
   @supports (view-timeline-name: --chapter) and (animation-range: entry 0% cover 16%) {
@@ -143,6 +130,16 @@
       }
     }
   }
+}
+
+// FixIt controls progress and positioning. Keep the indicator article-only.
+body:not(:has(article.page.single)) .reading-progress-bar { display: none; }
+.reading-progress-bar {
+  background: linear-gradient(90deg, var(--book-seal), var(--fi-global-link-color));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress-bar { display: none; }
 }
 
 // A theme change is a single snapshot pair, including both responsive headers.

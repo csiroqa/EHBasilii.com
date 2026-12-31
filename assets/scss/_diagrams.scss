@@ -1,0 +1,278 @@
+// ==========================================
+// 九、Mermaid — 书卷配色
+// ==========================================
+// FixIt 用 mermaid `look: handDrawn`（roughjs），
+// 默认主题的蓝/紫色系与此站格格不入，全部以
+// !important 覆写为书香色板：纸色底、主色描边、
+// 灰调连线。
+
+// ------- 8.1 明色幅 ------- //
+
+// 全局兜底：所有 SVG 子元素均以主文字色、无填充
+// 为默认，避免默认蓝紫漏网。
+.single .content .mermaid svg,
+.single .content .mermaid-neutral svg {
+
+  // ---------- 节点 ---------- //
+  .node rect,
+  .node circle,
+  .node polygon,
+  .node path {
+    fill: light-dark(#f2ede5, #21201d) !important;
+    stroke: var(--fi-primary) !important;
+  }
+
+  .node .label,
+  .node .label span,
+  .label {
+    color: var(--fi-global-font-color) !important;
+  }
+
+  // ---------- 连线 ---------- //
+  .edgePath .path,
+  .edge-threshold-normal,
+  .edge-threshold-visible {
+    stroke: var(--fi-secondary) !important;
+  }
+
+  .marker,
+  .markerCross,
+  .markerHalf,
+  .markerArrow,
+  .arrowMarkerPath {
+    fill: var(--fi-secondary) !important;
+    stroke: var(--fi-secondary) !important;
+  }
+
+  // ---------- 边标签 — 书眉风格 ---------- //
+  .edgeLabel {
+    background: transparent !important;
+    color: var(--fi-global-font-secondary-color) !important;
+    border: none !important;
+    padding: 0.05em 0.3em;
+    font-size: 0.75em;
+    font-style: italic;
+    letter-spacing: 0.01em;
+  }
+
+  .edgeLabel .label {
+    color: var(--fi-global-font-secondary-color) !important;
+    font-style: italic;
+  }
+
+  .edgeLabel rect {
+    fill: light-dark(rgba(252, 249, 244, 0.85), rgba(34, 33, 30, 0.85)) !important;
+    stroke: none !important;
+  }
+
+  // ---------- 集群 ---------- //
+  .cluster rect {
+    fill: light-dark(rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.02)) !important;
+    stroke: var(--fi-global-border-color-light) !important;
+    stroke-dasharray: 4 3;
+  }
+
+  .cluster .cluster-label span {
+    color: var(--fi-global-font-secondary-color) !important;
+  }
+
+  // ---------- 备注 ---------- //
+  .note {
+    fill: light-dark(#ede8de, #22211e) !important;
+    stroke: var(--fi-primary) !important;
+  }
+
+  .noteText,
+  .noteText span {
+    color: var(--fi-global-font-color) !important;
+  }
+
+  // ---------- 序列图 ---------- //
+  .actor {
+    fill: light-dark(#f2ede5, #1e1d1a) !important;
+    stroke: var(--fi-primary) !important;
+  }
+
+  .actor-line {
+    stroke: var(--fi-secondary) !important;
+  }
+
+  .messageLine0,
+  .messageLine1 {
+    stroke: var(--fi-global-border-color-weight) !important;
+  }
+
+  // ---------- 类图 ---------- //
+  .classGroup rect {
+    fill: light-dark(#f2ede5, #21201d) !important;
+    stroke: var(--fi-secondary) !important;
+  }
+
+  .classGroup .label,
+  .classGroup .label span {
+    color: var(--fi-global-font-color) !important;
+  }
+
+  .relation {
+    stroke: var(--fi-secondary) !important;
+  }
+
+  .composition,
+  .aggregation,
+  .dependency {
+    fill: var(--fi-secondary) !important;
+    stroke: var(--fi-secondary) !important;
+  }
+
+  // ---------- 甘特 ---------- //
+  .task {
+    fill: var(--fi-primary) !important;
+    stroke: var(--fi-primary) !important;
+  }
+
+  .taskText {
+    fill: light-dark(#faf7f0, #e3ddd3) !important;
+  }
+
+  .active0 {
+    fill: light-dark(#e5d8b0, rgba(180, 165, 120, 0.20)) !important;
+    stroke: var(--fi-warning) !important;
+  }
+
+  .done0 {
+    fill: light-dark(#d6d0c4, #3a3632) !important;
+    stroke: light-dark(#b8b0a8, #4a4640) !important;
+  }
+
+  .grid .tick line {
+    stroke: var(--fi-global-border-color-light) !important;
+  }
+
+  .grid .tick text {
+    fill: var(--fi-global-font-secondary-color) !important;
+  }
+
+  // ---------- 状态图 ---------- //
+  .stateGroup rect {
+    fill: light-dark(#f2ede5, #21201d) !important;
+    stroke: var(--fi-primary) !important;
+  }
+
+  .stateGroup .state-title {
+    color: var(--fi-global-font-color) !important;
+    font-weight: 600;
+  }
+
+  .transition {
+    stroke: var(--fi-secondary) !important;
+  }
+
+  // ---------- 子图 ---------- //
+  .subgraph rect {
+    fill: light-dark(rgba(0, 0, 0, 0.015), rgba(255, 255, 255, 0.02)) !important;
+    stroke: var(--fi-global-border-color-light) !important;
+    stroke-dasharray: 4 4;
+  }
+
+  .subgraph .subgraph-label {
+    color: var(--fi-global-font-secondary-color) !important;
+    font-weight: 600;
+  }
+}
+
+// ------- 8.2 暗色幅 ------- //
+
+.single .content .mermaid-dark svg {
+
+  .node rect,
+  .node circle,
+  .node polygon,
+  .node path {
+    fill: #21201d !important;
+    stroke: #c4ae80 !important;
+  }
+
+  .edgePath .path {
+    stroke: #7a7570 !important;
+  }
+
+  .marker {
+    fill: #7a7570 !important;
+    stroke: #7a7570 !important;
+  }
+
+  .actor {
+    fill: #1e1d1a !important;
+    stroke: #c4ae80 !important;
+  }
+
+  .note {
+    fill: #1a1917 !important;
+    stroke: #c4ae80 !important;
+  }
+
+  .stateGroup rect {
+    fill: #21201d !important;
+    stroke: #c4ae80 !important;
+  }
+
+  .classGroup rect {
+    fill: #21201d !important;
+    stroke: #3a3632 !important;
+  }
+
+  .task {
+    fill: #7a9a8c !important;
+    stroke: #7a9a8c !important;
+  }
+
+  .taskText {
+    fill: #e3ddd3 !important;
+  }
+
+  .active0 {
+    fill: rgba(180, 165, 120, 0.20) !important;
+    stroke: #caae60 !important;
+  }
+
+  .done0 {
+    fill: #2c2a27 !important;
+    stroke: #3a3632 !important;
+  }
+
+  .subgraph rect {
+    fill: rgba(255, 255, 255, 0.02) !important;
+    stroke: #322f2c !important;
+  }
+
+  .cluster rect {
+    fill: rgba(255, 255, 255, 0.02) !important;
+    stroke: #322f2c !important;
+    stroke-dasharray: 4 3;
+  }
+
+  .cluster .cluster-label span {
+    color: #9e9992 !important;
+  }
+
+  .edgeLabel {
+    background: transparent !important;
+    border: none !important;
+    color: #9e9992 !important;
+    font-style: italic;
+  }
+
+  .edgeLabel .label {
+    color: #9e9992 !important;
+    font-style: italic;
+  }
+
+  .label {
+    color: #e3ddd3 !important;
+  }
+
+  .node .label,
+  .node .label span {
+    color: #e3ddd3 !important;
+  }
+}

@@ -1,5 +1,6 @@
 # VSCode, claude, etc.
 .*/*
+!/.githooks/pre-commit
 
 # Hugo default output
 public/
@@ -29,3 +30,10 @@ __pycache__/
 
 # Resource diff placeholder
 resource_diff.txt
+
+# Local inventory notes and raw exports
+/notes/inventory/
+
+# Local theme comparison and superseded per-page font exports
+/theme-preview.html
+/static/fonts/page-subsets/

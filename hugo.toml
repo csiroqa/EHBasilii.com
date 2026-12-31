@@ -4,6 +4,11 @@ defaultContentLanguage = 'zh'
 title = 'EHBasilii Orchestration'
 mainSections = ['posts']
 
+[[module.mounts]]
+source = "static"
+target = "static"
+files = ["! fonts/page-subsets/**"]
+
 [outputs]
 home = ['html', 'rss', 'archives', 'offline', 'link', 'search']
 page = ['html', 'markdown']
@@ -12,6 +17,8 @@ taxonomy = ['html']
 term = ['html', 'rss']
 
 [params]
+# Version production CSS and JS by content so new HTML never reuses stale styles.
+fingerprint = "sha256"
 # FixIt theme version — keep in sync with the checked-out theme version.
 version = "v1.0.0-alpha-mszlt87u"
 # Site description (used for SEO / meta description).
@@ -49,7 +56,8 @@ avatar = "/images/avatar.svg"
 [params.app]
 pwa = false
 name = "EHBasilii Orchestration"
-no_favicon = false
+# The custom head supplies theme-aware icons instead of FixIt's static set.
+no_favicon = true
 # SVG favicon; a -dark twin sits beside it and the head script picks per theme.
 svg_favicon = "/favicon.svg"
 # Tint of the Safari pinned-tab silhouette (松烟墨).
@@ -67,6 +75,13 @@ cdn = "https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs"
 look = "handDrawn"
 wrapper = true
 themes = ["default", "dark"]
+
+[params.custom_partials]
+head = ["site/head.html"]
+post_content_after = ["site/folio.html"]
+
+[params.reading_progress]
+enable = true
 
 [params.share]
 enable = true
@@ -234,6 +249,12 @@ label = '日本語'
 weight = 1
 hasCJKLanguage = true
 title = 'EHBasilii Orchestration'
+[languages.ja.menus]
+main = [
+  { identifier = "archives", name = "アーカイブ", url = "archives/", weight = 1, params = { icon = "fa-solid fa-archive" } },
+  { identifier = "categories", name = "カテゴリ", url = "categories/", weight = 2, params = { icon = "fa-solid fa-folder-tree" } },
+  { identifier = "tags", name = "タグ", url = "tags/", weight = 3, params = { icon = "fa-solid fa-tags" } },
+]
 [languages.ja.params.footer]
 icp = '<a href="https://icp.gov.moe/?keyword=20261015" target="_blank">萌ICP备20261015号</a>'
 license = '特に明記されていない限り、このサイトの作品は<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja" target="_blank">クリエイティブ・コモンズ 表示 - 非営利 - 継承 4.0 国際</a>の下で提供されています。'
@@ -244,6 +265,12 @@ label = '中文'
 weight = 2
 hasCJKLanguage = true
 title = 'EHBasilii Orchestration'
+[languages.zh.menus]
+main = [
+  { identifier = "archives", name = "归档", url = "archives/", weight = 1, params = { icon = "fa-solid fa-archive" } },
+  { identifier = "categories", name = "分类", url = "categories/", weight = 2, params = { icon = "fa-solid fa-folder-tree" } },
+  { identifier = "tags", name = "标签", url = "tags/", weight = 3, params = { icon = "fa-solid fa-tags" } },
+]
 [languages.zh.params.footer]
 icp = '<a href="https://icp.gov.moe/?keyword=20261015" target="_blank">萌ICP备20261015号</a>'
 license = '除特别声明外，本站作品均采用<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank">知识共享 署名—非商业性使用—相同方式共享 4.0 协议国际版</a>进行许可。'
@@ -254,6 +281,12 @@ label = 'English'
 weight = 3
 hasCJKLanguage = false
 title = 'EHBasilii Orchestration'
+[languages.en.menus]
+main = [
+  { identifier = "archives", name = "Archives", url = "archives/", weight = 1, params = { icon = "fa-solid fa-archive" } },
+  { identifier = "categories", name = "Categories", url = "categories/", weight = 2, params = { icon = "fa-solid fa-folder-tree" } },
+  { identifier = "tags", name = "Tags", url = "tags/", weight = 3, params = { icon = "fa-solid fa-tags" } },
+]
 [languages.en.params.footer]
 icp = '<a href="https://icp.gov.moe/?keyword=20261015" target="_blank">萌ICP备20261015号</a>'
 license = 'Except where otherwise noted, works on this site are licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.'
@@ -264,6 +297,12 @@ label = 'français'
 weight = 4
 hasCJKLanguage = false
 title = 'EHBasilii Orchestration'
+[languages.fr.menus]
+main = [
+  { identifier = "archives", name = "Archives", url = "archives/", weight = 1, params = { icon = "fa-solid fa-archive" } },
+  { identifier = "categories", name = "Catégories", url = "categories/", weight = 2, params = { icon = "fa-solid fa-folder-tree" } },
+  { identifier = "tags", name = "Tags", url = "tags/", weight = 3, params = { icon = "fa-solid fa-tags" } },
+]
 [languages.fr.params.footer]
 icp = '<a href="https://icp.gov.moe/?keyword=20261015" target="_blank">萌ICP备20261015号</a>'
 license = "Sauf indication contraire, les œuvres sur ce site sont sous licence <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr\" target=\"_blank\">Creative Commons Attribution - Utilisation non commerciale - Partage dans les mêmes conditions 4.0 International</a>."
@@ -274,6 +313,12 @@ label = 'Latīnum'
 weight = 5
 hasCJKLanguage = false
 title = 'EHBasilii Orchestratio'
+[languages.la.menus]
+main = [
+  { identifier = "archives", name = "Archīva", url = "archives/", weight = 1, params = { icon = "fa-solid fa-archive" } },
+  { identifier = "categories", name = "Catēgoriae", url = "categories/", weight = 2, params = { icon = "fa-solid fa-folder-tree" } },
+  { identifier = "tags", name = "Pitacia", url = "tags/", weight = 3, params = { icon = "fa-solid fa-tags" } },
+]
 [languages.la.params.footer]
 icp = '<a href="https://icp.gov.moe/?keyword=20261015" target="_blank">萌ICP备20261015号</a>'
 license = 'Nisi aliud significātur, opera in hōc sitū permittuntur sub <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank">Attribūtiō - Nōn commerciālis - Eiusdem licentiae 4.0 Internātiōnālis</a>.'
@@ -284,6 +329,12 @@ label = 'Ἑλλάς'
 weight = 6
 hasCJKLanguage = false
 title = 'ΕΗΒασιλείου Συναρμογή'
+[languages.grc.menus]
+main = [
+  { identifier = "archives", name = "Ἀρχεῖα", url = "archives/", weight = 1, params = { icon = "fa-solid fa-archive" } },
+  { identifier = "categories", name = "Κατηγορίαι", url = "categories/", weight = 2, params = { icon = "fa-solid fa-folder-tree" } },
+  { identifier = "tags", name = "Σημεῖα", url = "tags/", weight = 3, params = { icon = "fa-solid fa-tags" } },
+]
 [languages.grc.params.footer]
 icp = '<a href="https://icp.gov.moe/?keyword=20261015" target="_blank">萌ICP备20261015号</a>'
 license = 'Ἐὰν μή τι ἄλλο σημαίνηται, τὰ ἐν τῷδε τῷ τόπῳ ἔργα ἐπιτρέπεται ὑπὸ <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.el" target="_blank">Μνεία - Μὴ ἐμπορικὴ χρῆσις - Παρόμοια διανομὴ 4.0 Διεθνής</a>.'

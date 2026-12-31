@@ -1,0 +1,8 @@
+{{- partial "site/favicon.html" . -}}
+{{- if .IsTranslated -}}
+  {{- range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{- end -}}
+{{- end -}}
+{{- partial "site/typography.html" . -}}
+{{- partialCached "site/category-symbols.html" . -}}

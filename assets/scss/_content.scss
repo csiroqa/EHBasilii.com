@@ -1,0 +1,225 @@
+// ==========================================
+// 六、语法高亮 — 书卷调色
+// ==========================================
+// 用 !important 确保覆盖 theme 的 light/dark代码语法色板。选择器路径与主题一致：.single .highlight .chroma
+
+// 关键字 — 赭石
+.single .highlight .chroma .k,
+.single .highlight .chroma .kd,
+.single .highlight .chroma .kn,
+.single .highlight .chroma .kp,
+.single .highlight .chroma .kr,
+.single .highlight .chroma .kt,
+.single .highlight .chroma .kc,
+.single .highlight .chroma .o,
+.single .highlight .chroma .ow {
+  color: light-dark(#7a5a4a, #d4b08a) !important;
+}
+
+// 字符串 — 竹青
+.single .highlight .chroma .s,
+.single .highlight .chroma .sa,
+.single .highlight .chroma .sb,
+.single .highlight .chroma .sc,
+.single .highlight .chroma .dl,
+.single .highlight .chroma .sd,
+.single .highlight .chroma .s2,
+.single .highlight .chroma .se,
+.single .highlight .chroma .sh,
+.single .highlight .chroma .si,
+.single .highlight .chroma .sx,
+.single .highlight .chroma .sr,
+.single .highlight .chroma .s1,
+.single .highlight .chroma .ss,
+.single .highlight .chroma .ld {
+  color: light-dark(#5a7a56, #8ab88a) !important;
+}
+
+// 数字 — 霁蓝
+.single .highlight .chroma .m,
+.single .highlight .chroma .mb,
+.single .highlight .chroma .mf,
+.single .highlight .chroma .mh,
+.single .highlight .chroma .mi,
+.single .highlight .chroma .il,
+.single .highlight .chroma .mo {
+  color: light-dark(#567088, #8aa8c0) !important;
+}
+
+// 注释 — 淡墨
+.single .highlight .chroma .c,
+.single .highlight .chroma .ch,
+.single .highlight .chroma .cm,
+.single .highlight .chroma .c1,
+.single .highlight .chroma .cs,
+.single .highlight .chroma .cpf,
+.single .highlight .chroma .cp {
+  color: light-dark(#8a847c, #7a7570) !important;
+}
+
+// 函数 / 标识符 — 花青
+.single .highlight .chroma .nf,
+.single .highlight .chroma .fm,
+.single .highlight .chroma .na,
+.single .highlight .chroma .nl,
+.single .highlight .chroma .py,
+.single .highlight .chroma .n,
+.single .highlight .chroma .ni,
+.single .highlight .chroma .ne,
+.single .highlight .chroma .g,
+.single .highlight .chroma .gh,
+.single .highlight .chroma .go,
+.single .highlight .chroma .gp,
+.single .highlight .chroma .gu,
+.single .highlight .chroma .w,
+.single .highlight .chroma .x,
+.single .highlight .chroma .nb,
+.single .highlight .chroma .nx,
+.single .highlight .chroma .bp {
+  color: light-dark(#4f6782, #b8c8d8) !important;
+}
+
+// 类型 / 标签 — 藤黄（低饱和）
+.single .highlight .chroma .nc,
+.single .highlight .chroma .nn,
+.single .highlight .chroma .nt,
+.single .highlight .chroma .no {
+  color: light-dark(#8a7a4a, #c8b88a) !important;
+}
+
+// 变量 — 暗粉
+.single .highlight .chroma .nv,
+.single .highlight .chroma .vc,
+.single .highlight .chroma .vg,
+.single .highlight .chroma .vi,
+.single .highlight .chroma .vm {
+  color: light-dark(#895f5f, #c8a0a0) !important;
+}
+
+// 内置 — 紫灰
+.single .highlight .chroma .nd {
+  color: light-dark(#6a5a7a, #b0a0c0) !important;
+}
+
+// Diff
+.single .highlight .chroma .gd {
+  color: light-dark(#b55c54, #cc7a70) !important;
+  background: light-dark(rgba(181, 92, 84, 0.08), rgba(204, 122, 112, 0.10)) !important;
+}
+
+.single .highlight .chroma .gi {
+  color: light-dark(#5a7a56, #8ab88a) !important;
+  background: light-dark(rgba(90, 122, 86, 0.08), rgba(138, 184, 138, 0.10)) !important;
+}
+
+.single .highlight .chroma .ge {
+  font-style: italic !important;
+}
+
+.single .highlight .chroma .gs {
+  font-weight: bold !important;
+}
+
+.single .highlight .chroma .gl {
+  text-decoration: underline !important;
+}
+
+// .err 在 PowerShell 中被用于 `:`，故不采用红色。
+// 暖橙色保持了"需要注意"的语意但更加温和。
+.single .highlight .chroma .err,
+.single .highlight .chroma .gr,
+.single .highlight .chroma .gt {
+  color: light-dark(#ff4500, #ff7700) !important;
+  font-weight: 600 !important;
+}
+
+// ==========================================
+// 七、代码块 — 朱丝栏
+// ==========================================
+
+.single .content .code-block.highlight {
+  position: relative;
+  z-index: 0;
+  margin: 1.5em 0;
+  border-radius: 6px;
+  background: var(--fi-code-block-background-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 3px 8px rgba(0, 0, 0, 0.03);
+
+  // 左侧朱丝栏装饰线
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 6px;
+    box-shadow: inset 3px 0 0 0 light-dark(#557066, #c4ae80);
+  }
+}
+
+// 代码内部
+.single .content .code-block.highlight .code-wrapper>pre {
+  margin: 0;
+  border: none;
+  background: none !important;
+}
+
+// 标题栏
+.single .content .code-block .code-header {
+  padding: 0.4em 1em 0.4em calc(1em + 3px);
+  font-size: 0.8125em;
+  letter-spacing: 0.02em;
+
+  .code-action {
+    opacity: 0.4;
+    transition: opacity 0.15s;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+// ==========================================
+// 八、表格 — 学术风格
+// ==========================================
+// 主题用 >table:not([class])（特异性 0,4,1），选择器必须匹配以覆盖其蓝色斑马纹。
+
+.single .content .table-wrapper {
+  margin: 1.5em 0;
+  border-radius: 6px;
+
+  >table:not([class]) {
+    font-size: 0.875em;
+    line-height: 1.7;
+
+    thead th {
+      padding: 0.55em 1em;
+      font-weight: 600;
+      border-bottom: 2px solid var(--fi-primary);
+      color: var(--fi-global-font-color);
+    }
+
+    tbody {
+      tr:nth-child(odd) {
+        background: light-dark(rgba(0, 0, 0, 0.016), rgba(255, 255, 255, 0.020));
+      }
+
+      tr:nth-child(even) {
+        background: light-dark(rgba(0, 0, 0, 0.025), rgba(255, 255, 255, 0.030));
+      }
+
+      tr:hover {
+        background: light-dark(rgba(0, 0, 0, 0.042), rgba(255, 255, 255, 0.045));
+      }
+
+      td {
+        padding: 0.5em 1em;
+      }
+
+      td:first-child {
+        color: var(--fi-global-font-secondary-color);
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+// ==========================================
+// 二、CSS 自定义属性
+// ==========================================
+// （取代 FixIt 默认冷色板）
+
+:root {
+  --fi-primary: light-dark(#557066, #7a9a8c); // 铜绿 verdigris
+  --fi-secondary: light-dark(#6e6963, #9e9992); // 瓦灰 slate-grey
+  --fi-success: light-dark(#5a7a56, #7a9a76); // 竹青 bamboo
+  --fi-info: light-dark(#567088, #7a92a8); // 霁色 clearing-blue
+  --fi-warning: light-dark(#b09248, #caae60); // 藤黄 gamboge
+  --fi-danger: light-dark(#b55c54, #cc7a70); // 朱砂 cinnabar
+
+  --fi-global-background-color:
+    light-dark(#faf8f1, #1c1e1d); // 宣纸 / 砚石
+  --fi-global-font-color:
+    light-dark(#292a26, #e6e1d5); // 松烟墨 / 烛纸
+  --fi-global-font-secondary-color:
+    light-dark(#6e6963, #9e9992); // 淡墨 / 灰绢
+  --fi-global-font-tertiary-color:
+    light-dark(#9a948c, #7a7570); // 清墨 / 暗绢
+  --fi-global-link-color:
+    light-dark(#4f6782, #c4ae80); // 花青 / 泥金
+  --fi-global-link-hover-color:
+    light-dark(#3a4f66, #dac898); // 深花青 / 亮泥金
+  --fi-global-border-color:
+    light-dark(#e0dbd0, #3a3632); // 纸边 / 砚缘
+  --fi-global-border-color-light:
+    light-dark(#e9e5da, #322f2c);
+  --fi-global-border-color-weight:
+    light-dark(#d6d0c4, #423e3a);
+
+  // 表格 — 暖纸调
+  --fi-table-background-color:
+    light-dark(#fcf9f4, #22211e);
+  --fi-table-thead-color:
+    light-dark(#efeade, #2c2a27);
+  --fi-table-border-color:
+    light-dark(#e0dbd0, #3a3632);
+
+  // 代码 — 暖纸调
+  --fi-code-color:
+    light-dark(#48433d, #d3cec6);
+  --fi-code-inline-background-color:
+    light-dark(rgba(185, 178, 165, 0.30), rgba(120, 115, 108, 0.25));
+  --fi-code-block-background-color:
+    light-dark(#f2ede5, #21201d);
+  --fi-code-header-color:
+    light-dark(#6e6963, #9e9992);
+  --fi-code-header-background-color:
+    light-dark(#e9e4da, #1c1b19);
+  --fi-code-highlight-color:
+    light-dark(#e5d8b0, rgba(180, 165, 120, 0.20));
+
+  --fi-blockquote-color:
+    light-dark(#6e6963, #9e9992);
+  --fi-hr-active-color:
+    light-dark(#b09248, #caae60);
+  --fi-header-background-color:
+    light-dark(#f6f3ea, #191b1a);
+  --fi-menu-active-color:
+    light-dark(#2d2822, #e3ddd3);
+  --fi-menu-border-color:
+    light-dark(rgba(45, 40, 34, 0.10), rgba(227, 221, 211, 0.08));
+  --fi-search-background-color:
+    light-dark(#ede8de, #22211e);
+  --fi-github-corner-fill:
+    light-dark(#1e1d1a, #f3efe6);
+  --fi-github-corner-color:
+    light-dark(#f3efe6, #1e1d1a);
+  --fi-selection-color:
+    light-dark(rgba(79, 103, 130, 0.16), rgba(196, 174, 128, 0.18));
+  --fi-tag-cloud-start:
+    light-dark(#6e6963, #9e9992);
+  --fi-tag-cloud-end:
+    light-dark(#2d2822, #e3ddd3);
+  --fi-pagination-link-color:
+    light-dark(#9a948c, #7a7570);
+  --fi-pagination-link-hover-color:
+    light-dark(#292a26, #e6e1d5);
+  --fi-single-link-color:
+    light-dark(#4f6782, #c4ae80);
+  --fi-single-link-hover-color:
+    light-dark(#3a4f66, #dac898);
+  --fi-code-font-family:
+    "Iosevka Fixed Slab", "Cascadia Mono", "JetBrains Mono",
+    "SFMono-Regular", "Consolas",
+    "Liberation Mono", monospace;
+}

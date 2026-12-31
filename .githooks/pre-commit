@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+if git diff --cached --quiet -- content i18n hugo.toml scripts/subsets.py data/fonts.json 'static/fonts/source-han-*'; then
+    exit 0
+fi
+exec python scripts/stage_fonts.py

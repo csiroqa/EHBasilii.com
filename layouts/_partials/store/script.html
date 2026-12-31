@@ -1,0 +1,8 @@
+{{- /* Preserve FixIt's script pipeline, including fingerprint and integrity. */ -}}
+{{- $noop := .Page.WordCount -}}
+{{- $scripts := (.Page.Store.Get "this").script | default slice -}}
+{{- $entry := .Data -}}
+{{- if and (eq .Page.Site.Params.search.type "fuse") (in (slice "lib/autocomplete-js/index.production.js" "js/lib/fuse.ts") .Data.Source) -}}
+  {{- $entry = merge $entry (dict "Attr" `type="application/x-fixit-search"`) -}}
+{{- end -}}
+{{- .Page.Store.SetInMap "this" "script" ($scripts | append (slice $entry)) -}}
